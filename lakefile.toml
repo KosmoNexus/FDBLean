@@ -13,3 +13,12 @@ name = "FDBLean"
 [[lean_exe]]
 name = "fdblean"
 root = "Main"
+# Bridge statements that connect the genetic-code development to the
+# signed triad. Imports FDBLean; nothing in FDBLean imports it.
+[[lean_lib]]
+name = "KTBridge"
+
+# Ribosome admissibility target. Plain Lean 4: imports nothing outside
+# itself, so it builds without Mathlib.
+[[lean_lib]]
+name = "FDBRibosome"
