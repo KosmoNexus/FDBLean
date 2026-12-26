@@ -47,3 +47,15 @@ axioms, and several depend on none.
 /-- info: 'FDBRibosome.Machine.lemma16_relabeling_is_free' does not depend on any axioms -/
 #guard_msgs in
 #print axioms FDBRibosome.Machine.lemma16_relabeling_is_free
+
+/-- info: 'FDBRibosome.Machine.lemma16_F2_alternation_bound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FDBRibosome.Machine.lemma16_F2_alternation_bound
+
+/-- info: 'FDBRibosome.Machine.lemma16_F2_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms FDBRibosome.Machine.lemma16_F2_dichotomy
+
+/-- info: 'FDBRibosome.Machine.lemma16_orbit_listing_nodup' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms FDBRibosome.Machine.lemma16_orbit_listing_nodup

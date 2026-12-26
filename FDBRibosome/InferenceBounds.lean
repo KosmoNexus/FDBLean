@@ -19,10 +19,14 @@ What is and is not proved here:
   about steady-state kinetic observables is not formalized.
 * Lemma 16, F2 clause: the clause as worded in the manuscript is **false**.
   `lemma16_F2_clause_as_worded_fails` is a kernel-checked counterexample.
-  `lemma16_F2_corrected` is the statement that does hold.
-* Lemma 16, orbit clause: the automorphism group is proved trivial and the
-  relabeling action is proved free. The count `(n - 1)!` of relabelings
-  fixing the reset state is standard and is not formalized here.
+  `lemma16_F2_dichotomy` is the statement that does hold. Its two cases
+  are `lemma16_F2_corrected` and `lemma16_F2_alternation_bound`.
+* Lemma 16, orbit clause: the automorphism group is proved trivial, the
+  relabeling action is proved free, and distinct relabelings are proved to
+  give distinct tables (`lemma16_orbit_listing_nodup`). The orbit of a
+  machine therefore has exactly as many tables as there are relabelings.
+  That the relabelings of `n` states fixing one of them number `(n - 1)!`
+  is the standard count of permutations and is not formalized here.
 -/
 
 namespace FDBRibosome
@@ -334,6 +338,226 @@ theorem lemma16_F2_corrected
       exact h0
     exact reset_unreachable_from_productive_cycle M hF2 hs hc v hv'
 
+/-! ### F2 clause, second case: no productive cycle bounds the alternations -/
+
+end Machine
+
+/--
+The number of completed commit-then-advance alternations in an output word.
+The flag records whether a `commit` has been seen since the last completed
+alternation.
+-/
+def altCount : Bool → List Out → Nat
+  | _, [] => 0
+  | false, o :: t =>
+      if o = Out.commit then altCount true t else altCount false t
+  | true, o :: t =>
+      if o = Out.advance then altCount false t + 1 else altCount true t
+
+/-- Completed commit-then-advance alternations, scanning from the start. -/
+def alternations (l : List Out) : Nat :=
+  altCount false l
+
+example :
+    alternations [Out.commit, Out.advance, Out.commit, Out.advance] = 2 := by
+  decide
+
+example :
+    alternations [Out.commit, Out.commit, Out.advance, Out.advance] = 1 := by
+  decide
+
+example :
+    alternations [Out.advance, Out.commit, Out.idle] = 0 := by
+  decide
+
+namespace Machine
+
+variable {S I : Type}
+
+/-- A walk from `s` to `t` that emits both a `commit` and an `advance`. -/
+def ProductiveWalk (M : Machine S I) (s t : S) : Prop :=
+  ∃ u : List I,
+    M.run s u = t ∧
+    Out.commit ∈ M.trace s u ∧
+    Out.advance ∈ M.trace s u
+
+theorem productiveCycleAt_iff_productiveWalk (M : Machine S I) (s : S) :
+    M.ProductiveCycleAt s ↔ M.ProductiveWalk s s :=
+  Iff.rfl
+
+theorem ProductiveWalk.trans
+    {M : Machine S I} {s t r : S}
+    (h₁ : M.ProductiveWalk s t) (h₂ : M.ProductiveWalk t r) :
+    M.ProductiveWalk s r := by
+  obtain ⟨u, hu, hc, ha⟩ := h₁
+  obtain ⟨v, hv, _, _⟩ := h₂
+  refine ⟨u ++ v, ?_, ?_, ?_⟩
+  · rw [run_append, hu, hv]
+  · rw [trace_append]
+    exact List.mem_append.mpr (Or.inl hc)
+  · rw [trace_append]
+    exact List.mem_append.mpr (Or.inl ha)
+
+/--
+The invariant behind the alternation bound. `visited` lists the states at
+which an alternation has completed so far, newest first, starting from the
+reset state; `b` is the newest; `cur` is the present state, reached from
+`b` by a word that has emitted a `commit` if the flag is set.
+
+Each completed alternation ends at a state that every earlier member of
+`visited` reaches by a productive walk. If that state were already in
+`visited` it would carry a productive cycle. So `visited` never repeats,
+and it cannot outgrow the state set.
+-/
+theorem altCount_bound_aux [DecidableEq S]
+    (M : Machine S I)
+    (states : List S)
+    (hcov : ∀ s : S, s ∈ states)
+    (hno : ∀ s : S, M.Reach s → ¬ M.ProductiveCycleAt s) :
+    ∀ (w : List I) (cur : S) (flag : Bool) (visited : List S) (b : S),
+      M.Reach b →
+      visited.Nodup →
+      (∀ x : S, x ∈ visited → x = b ∨ M.ProductiveWalk x b) →
+      (∃ u : List I,
+        M.run b u = cur ∧ (flag = true → Out.commit ∈ M.trace b u)) →
+      altCount flag (M.trace cur w) + visited.length ≤ states.length := by
+  intro w
+  induction w with
+  | nil =>
+      intro cur flag visited b _ hnd _ _
+      have h := nodup_subset_length_le visited states hnd (fun a _ => hcov a)
+      cases flag <;> simpa [Machine.trace, altCount] using h
+  | cons i w ih =>
+      intro cur flag visited b hb hnd hinv hseg
+      obtain ⟨u, hu, hflag⟩ := hseg
+      have hrun' : M.run b (u ++ [i]) = M.next cur i := by
+        rw [run_append, hu]
+        rfl
+      have htr' : M.trace b (u ++ [i]) = M.trace b u ++ [M.out cur i] := by
+        rw [trace_append, hu]
+        rfl
+      cases flag with
+      | false =>
+          by_cases ho : M.out cur i = Out.commit
+          · have hgoal :=
+              ih (M.next cur i) true visited b hb hnd hinv
+                ⟨u ++ [i], hrun', fun _ => by
+                  rw [htr']
+                  exact List.mem_append.mpr (Or.inr (by simp [ho]))⟩
+            simpa [Machine.trace, altCount, ho] using hgoal
+          · have hgoal :=
+              ih (M.next cur i) false visited b hb hnd hinv
+                ⟨u ++ [i], hrun', fun h => absurd h (by decide)⟩
+            simpa [Machine.trace, altCount, ho] using hgoal
+      | true =>
+          have hcom : Out.commit ∈ M.trace b u := hflag rfl
+          by_cases ho : M.out cur i = Out.advance
+          · have hwalk : M.ProductiveWalk b (M.next cur i) :=
+              ⟨u ++ [i], hrun',
+                by
+                  rw [htr']
+                  exact List.mem_append.mpr (Or.inl hcom),
+                by
+                  rw [htr']
+                  exact List.mem_append.mpr (Or.inr (by simp [ho]))⟩
+            have hreach : M.Reach (M.next cur i) := by
+              have h := hb.run (u ++ [i])
+              rw [hrun'] at h
+              exact h
+            have hall :
+                ∀ x : S, x ∈ visited → M.ProductiveWalk x (M.next cur i) := by
+              intro x hx
+              rcases hinv x hx with hxb | hxb
+              · rw [hxb]
+                exact hwalk
+              · exact hxb.trans hwalk
+            have hnotin : M.next cur i ∉ visited := by
+              intro hmem
+              exact hno _ hreach (hall _ hmem)
+            have hgoal :=
+              ih (M.next cur i) false (M.next cur i :: visited) (M.next cur i)
+                hreach
+                (List.nodup_cons.mpr ⟨hnotin, hnd⟩)
+                (by
+                  intro x hx
+                  rcases List.mem_cons.mp hx with hx' | hx'
+                  · exact Or.inl hx'
+                  · exact Or.inr (hall x hx'))
+                ⟨[], rfl, fun h => absurd h (by decide)⟩
+            simp only [List.length_cons] at hgoal
+            have hstep :
+                altCount true (M.trace cur (i :: w)) =
+                  altCount false (M.trace (M.next cur i) w) + 1 := by
+              simp [Machine.trace, altCount, ho]
+            omega
+          · have hgoal :=
+              ih (M.next cur i) true visited b hb hnd hinv
+                ⟨u ++ [i], hrun', fun _ => by
+                  rw [htr']
+                  exact List.mem_append.mpr (Or.inl hcom)⟩
+            simpa [Machine.trace, altCount, ho] using hgoal
+
+/--
+**Lemma 16, F2 clause, second case.** If no reachable state carries a
+productive cycle, then every run from the reset state completes fewer
+commit-then-advance alternations than the machine has states.
+
+Unbounded commits remain possible. What is bounded is the number of
+completed elongation steps.
+-/
+theorem lemma16_F2_alternation_bound [DecidableEq S]
+    (M : Machine S I)
+    (states : List S)
+    (hcov : ∀ s : S, s ∈ states)
+    (hno : ∀ s : S, M.Reach s → ¬ M.ProductiveCycleAt s)
+    (w : List I) :
+    alternations (M.trace M.reset w) + 1 ≤ states.length := by
+  have h :=
+    altCount_bound_aux M states hcov hno w M.reset false [M.reset] M.reset
+      Reach.reset
+      (by simp)
+      (by
+        intro x hx
+        exact Or.inl (by simpa using hx))
+      ⟨[], rfl, fun h => absurd h (by decide)⟩
+  simpa [alternations] using h
+
+/--
+**Lemma 16, F2 clause, as it holds.** A machine that fails F2 is of one of
+two kinds.
+
+* Some reachable state carries a productive cycle. Then re-pinning the
+  reset there and keeping the states reachable from it gives a machine that
+  passes F1 and F2, emits the same output words, and does not contain the
+  original reset state.
+* No reachable state carries a productive cycle. Then every run completes
+  fewer commit-then-advance alternations than the machine has states.
+-/
+theorem lemma16_F2_dichotomy [DecidableEq S]
+    (M : Machine S I)
+    (states : List S)
+    (hcov : ∀ s : S, s ∈ states)
+    (hF2 : ¬ M.F2) :
+    (∃ s : S,
+      M.Reach s ∧
+      M.ProductiveCycleAt s ∧
+      (M.repin s).restrict.F1 ∧
+      (M.repin s).restrict.F2 ∧
+      (∀ w : List I,
+        (M.repin s).restrict.trace (M.repin s).restrict.reset w =
+          M.trace s w) ∧
+      ¬ (M.repin s).Reach M.reset) ∨
+    (∀ w : List I,
+      alternations (M.trace M.reset w) + 1 ≤ states.length) := by
+  by_cases h : ∃ s : S, M.Reach s ∧ M.ProductiveCycleAt s
+  · obtain ⟨s, hs, hc⟩ := h
+    have hcorr := lemma16_F2_corrected M hF2 hs hc
+    exact Or.inl
+      ⟨s, hs, hc, hcorr.1, hcorr.2.1, hcorr.2.2.1, hcorr.2.2.2⟩
+  · refine Or.inr (lemma16_F2_alternation_bound M states hcov ?_)
+    intro s hs hc
+    exact h ⟨s, hs, hc⟩
+
 /-! ### F2 clause as worded: a counterexample -/
 
 /--
@@ -491,6 +715,54 @@ theorem lemma16_relabeling_is_free
       have h1 := hnext (σ.to s') i
       rw [σ.inv_to, ih, τ.inv_to] at h1
       exact h1
+
+/-- A relabeling is determined by its forward map. -/
+theorem Relabeling.eq_of_to_eq
+    {σ τ : Relabeling S} (h : ∀ s : S, σ.to s = τ.to s) :
+    σ = τ := by
+  have hto : σ.to = τ.to := funext h
+  have hinv : σ.inv = τ.inv := by
+    funext s
+    have h1 : σ.inv s = τ.inv (τ.to (σ.inv s)) := (τ.inv_to _).symm
+    rw [← h (σ.inv s), σ.to_inv] at h1
+    exact h1
+  cases σ with
+  | mk a b _ _ =>
+      cases τ with
+      | mk c d _ _ =>
+          have ha : a = c := hto
+          have hb : b = d := hinv
+          subst ha
+          subst hb
+          rfl
+
+/--
+**Lemma 16, orbit clause, part 3.** On a machine that passes F1, a list of
+distinct relabelings gives a list of distinct tables of the same length.
+The orbit of the machine under a group of relabelings therefore has exactly
+as many tables as the group has elements.
+-/
+theorem lemma16_orbit_listing_nodup
+    (M : Machine S I) (hF1 : M.F1) :
+    ∀ G : List (Relabeling S),
+      G.Nodup →
+      (G.map (fun σ => M.relabel σ)).Nodup ∧
+      (G.map (fun σ => M.relabel σ)).length = G.length := by
+  intro G hnd
+  refine ⟨?_, List.length_map _⟩
+  induction G with
+  | nil => simp
+  | cons σ G ih =>
+      have hnd' := List.nodup_cons.mp hnd
+      rw [List.map_cons]
+      refine List.nodup_cons.mpr ⟨?_, ih hnd'.2⟩
+      intro hmem
+      obtain ⟨τ, hτ, heq⟩ := List.mem_map.mp hmem
+      have hστ : σ = τ :=
+        Relabeling.eq_of_to_eq
+          (lemma16_relabeling_is_free M hF1 σ τ heq.symm)
+      rw [hστ] at hnd'
+      exact hnd'.1 hτ
 
 end Machine
 

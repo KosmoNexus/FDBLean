@@ -1,7 +1,8 @@
 # Claim map: both manuscripts against the Lean source
 
-Date: 25 December 2026. Base commit: `0b90abc` (branch `forced-alphabet`).
-Working branch: `harmony-lean-audit`.
+Date: 25 December 2026. Audit base: `0b90abc`. The audit was merged into
+`forced-alphabet` as `6782431` (pull request 1). Sections 5 and 6 include the
+Lemma 16 completion that followed the merge.
 
 This file answers one question for each formal claim in the two manuscripts:
 which Lean declaration states it, and does that declaration say what the
@@ -17,7 +18,8 @@ ribosome admissibility draft v1.
 | Lean | 4.31.0 (commit `68218e87`), from the GitHub release |
 | Mathlib | `fabf563a` (tag `v4.31.0`), as pinned in `lake-manifest.json` |
 | `FDBLean` at `0b90abc`, source unmodified | builds, exit 0, no warnings from `FDBLean` modules |
-| `FDBLean`, `KTBridge`, `FDBRibosome` on this branch | build, exit 0 |
+| `FDBLean`, `KTBridge`, `FDBRibosome` after the audit | build, exit 0 |
+| Same three targets, complete Mathlib, GitHub Actions on `19a53c1` | two runs passed (push and pull request), 4 min each |
 | Slowest module | `FanoObstruction`, about 190 s on two cores |
 
 **One caveat on the Mathlib side.** The build machine could not reach the
@@ -26,9 +28,10 @@ it that `FDBLean` uses: the umbrella file `Mathlib.lean` was replaced by a
 list of 16 imports (about 915 files of roughly 8,500). The `FDBLean` sources
 still say `import Mathlib`. Every proof was checked by the kernel. What this
 does not show is that the same sources compile against the complete Mathlib,
-where `simp` has more lemmas available. That is very likely, and it is not
-recorded. The CI workflow added on this branch is meant to record it; it has
-not been run.
+where `simp` has more lemmas available. The CI workflow added by the audit
+has since run twice on GitHub against the complete Mathlib and passed. One
+thing is still unconfirmed from the log: that the run built `KTBridge` and
+`FDBRibosome` as well as `FDBLean`.
 
 The 16 imports: `Tactic.DeriveFintype`, `Tactic.Linarith`, `Tactic.Ring`,
 `Tactic.NormNum`, `Algebra.Order.Field.Rat`, `Logic.Equiv.Defs`,
@@ -122,8 +125,8 @@ Table 5 pointed at a file that did not exist in the public repository.
 | Prop. 9 | "Proved (FDBRibosome)" | Proved: `prop9_lower_bound`, `prop9_equality_iff_exhaustive`. The paper's "provably exhaustive" should read "exhaustive". |
 | Prop. 10 | "Proved (FDBRibosome)" | Proved: `coarsen_surjective`, `prop10_coarsening_cannot_add_classes`. |
 | Lem. 16, F1 clause | "Proved" | Proved for output words: `lemma16_F1`. The sentence about steady-state kinetic observables is not formalized. |
-| Lem. 16, F2 clause | "Proved" | **False as worded.** `lemma16_F2_clause_as_worded_fails` is a kernel-checked counterexample. See 5.1. |
-| Lem. 16, orbit clause | "Proved" | Trivial automorphism group and free relabeling action proved: `lemma16_trivial_automorphisms`, `lemma16_relabeling_is_free`. The count `(n − 1)!` of relabelings is standard and not formalized. |
+| Lem. 16, F2 clause | "Proved" | **False as worded.** `lemma16_F2_clause_as_worded_fails` is a kernel-checked counterexample. The statement that holds is proved: `lemma16_F2_dichotomy`. See 5.1. |
+| Lem. 16, orbit clause | "Proved" | Proved: the automorphism group is trivial, the relabeling action is free, and distinct relabelings give distinct tables, so an orbit has exactly as many tables as there are relabelings (`lemma16_trivial_automorphisms`, `lemma16_relabeling_is_free`, `lemma16_orbit_listing_nodup`). Not formalized: that the relabelings of n states fixing one number `(n − 1)!`. That is the textbook count of permutations. |
 | Prop. I | "Analytic bridge" | Proved: `KTBridge.proposition_I`. Not formalized: that the signed units are a triad in the sense of the Kosmoplex axioms. `KTLean` is not imported. |
 | Prop. II | "Analytic bridge" | Not formalized. A cited thermodynamic bound. |
 | Prop. III | "Analytic bridge" | Cannot be formalized as stated: the operation `⋆` has no carrier set. |
@@ -152,18 +155,23 @@ loops on `advance`. Commits are unbounded; only one commit-then-advance
 alternation ever occurs. The quantity that F2 controls is alternations, not
 monomers.
 
-What is true:
+What is true, and now proved as one statement (`lemma16_F2_dichotomy`): a
+machine that fails F2 is of one of two kinds.
 
-1. *Proved* (`lemma16_F2_corrected`). If a machine fails F2 and a reachable
-   state carries a productive cycle, then re-pinning the reset on that cycle
-   and keeping the states reachable from it gives a machine that passes F1
-   and F2, emits the same output words, and does not contain the old reset.
-   The deleted machine's productive core is counted at a smaller state
-   count.
-2. *Not yet formalized.* If no reachable state carries a productive cycle,
-   every run completes at most |S| commit-then-advance alternations.
-   Argument: among |S| + 1 alternation starts two share a state, and the run
-   between them is a productive cycle.
+1. Some reachable state carries a productive cycle
+   (`lemma16_F2_corrected`). Re-pinning the reset on that cycle and keeping
+   the states reachable from it gives a machine that passes F1 and F2,
+   emits the same output words, and does not contain the old reset. The
+   deleted machine's productive core is counted at a smaller state count.
+2. No reachable state carries a productive cycle
+   (`lemma16_F2_alternation_bound`). Every run completes fewer
+   commit-then-advance alternations than the machine has states: at most
+   |S| − 1. The proof tracks the states at which alternations complete and
+   shows none can repeat.
+
+Suggested wording for the lemma: "any machine failing F2 either has a
+productive core that passes F1 and F2 on fewer states, or completes at most
+|S| − 1 elongation steps on any input."
 
 The enumeration is not invalidated. The lemma's wording and proof are.
 
@@ -181,16 +189,14 @@ so in the manuscript or rename the target.
 | `FDBLean`, original 25 modules | 25 | 353 |
 | `FDBLean`, new modules (`Traits`, `StericGauge`, `EditSequences`, `FlagshipSupplement`, `Flagship`, `FlagshipAxiomAudit`) | 6 | 47 |
 | `KTBridge` | 2 | 19 |
-| `FDBRibosome` | 3 | 31 |
+| `FDBRibosome` | 3 | 38 |
 
 ## 7. Not done
 
-* A build against the complete Mathlib (section 1).
-* A run of the CI workflow.
+* Confirmation from the CI log that all three targets were built.
 * A kernel-level link between the Lean filters F1 and F2 and the counts
   `enum.c` prints. The Lean definitions follow the C code by reading it.
-* Lemma 16, F2, case 2 (the alternation bound).
-* The count `(n − 1)!` in the orbit clause.
+* The count `(n − 1)!` of relabelings in the orbit clause.
 * `Task.lean`, `Admissibility.lean`, `CertificateCheck.lean`.
 * Any check of the TypeScript witness. It is not in this repository.
 * `KTLean` was cloned and counted (187 files, 90 `native_decide`, 0 `sorry`)
