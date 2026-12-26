@@ -4,7 +4,7 @@ import FDBLean.Profiles
 # FDBLean.ForcedAlphabet
 
 The chemical profile tables `rBit`, `sBit`, and `mBit` are
-defined independently in `Profiles.lean` from:
+defined independently in `Traits.lean` from:
 
 * ring class,
 * hydrogen-bond class,

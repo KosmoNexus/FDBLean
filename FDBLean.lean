@@ -1,4 +1,5 @@
 import FDBLean.Base
+import FDBLean.Traits
 import FDBLean.Involutions
 import FDBLean.KleinAction
 import FDBLean.Profiles
@@ -23,3 +24,8 @@ import FDBLean.PositionalChargeLaw
 import FDBLean.FanoObstruction
 import FDBLean.MainTheoremChain
 import FDBLean.AxiomAudit
+import FDBLean.StericGauge
+import FDBLean.EditSequences
+import FDBLean.FlagshipSupplement
+import FDBLean.Flagship
+import FDBLean.FlagshipAxiomAudit
