@@ -72,7 +72,7 @@ statement the manuscript makes that the Lean source did not make.
 | "An automated audit module confirms that no numbered result depends on axioms beyond the standard three" | `AxiomAudit` *prints* the axioms of 55 selected theorems for a person to read. It does not fail the build, and its list is not the eleven numbered results. | `FlagshipAxiomAudit` fails the build on any other axiom, for all eleven. Tested: it rejects a `sorry` and a `native_decide`. |
 | "No codon-to-amino-acid translation table enters any formal or computational result in this paper" | **Contradicted by the capstone the paper cites.** See 4.1. | `Flagship.lean` cannot reach the table; `scripts/check_import_firewalls.py` checks it. |
 | "M is encoded from its own table", "τw from its own table" | True of the definitions. **`Profiles.lean` described the three bits as orbits of the Klein subgroups and imported the Klein module**, the opposite of the direction the paper claims. | Tables moved to `FDBLean/Traits.lean`, which imports only the alphabet. Firewall-checked. |
-| "3 × 14 = 42 generic codons (Theorem 5 and Proposition 6)" | No statement in the paper or in Lean defines three classes of fourteen. | Not addressed. See 4.2. |
+| "3 × 14 = 42 generic codons (Theorem 5 and Proposition 6)" | No statement in the paper or in Lean defines three classes of fourteen. | Decision: cut "3 × 14". The paper will say `64 − 22 = 42`, or `7 × 6`. Proved: `generic_codons_seven_by_six`. See 4.2. |
 
 ## 4. Flagship: where the paper and the code disagree
 
@@ -100,12 +100,18 @@ holds developments the paper does not report.
 
 ### 4.2 "3 × 14"
 
-The 22 homogeneous codons split as `1 + 3 × 7`, and that is now proved as a
-statement about sets. The 42 generic codons have no proved split into three
-classes of 14, and the paper defines none. What the 3-net forces is
-`42 = 7 × 6`: a generic codon is an ordered pair of distinct nonzero `R` and
-`S` profiles. Either define the three classes and prove the count, or drop
-"3 × 14".
+The 22 homogeneous codons split as `1 + 3 × 7`, and that is proved as a
+statement about sets. The 42 generic codons have no split into three classes
+of 14, and the paper defined none.
+
+Decision (25 December 2026): cut "3 × 14 =" from the manuscript and write
+`64 − 22 = 42`, or `7 × 6 = 42` distinct nonzero profile pairs.
+
+Proved in `FDBLean/FlagshipSupplement.lean`: a codon is generic exactly when
+its `R` and `S` profiles are nonzero and different
+(`mem_genericCodons_iff_profiles`); there are seven nonzero profiles; each
+nonzero `R` class holds exactly six generic codons and the zero class none
+(`generic_in_rFiber_card`); together, `generic_codons_seven_by_six`.
 
 ### 4.3 The cited commit is not on the default branch
 
@@ -129,9 +135,9 @@ Table 5 pointed at a file that did not exist in the public repository.
 | Lem. 16, orbit clause | "Proved" | Proved: the automorphism group is trivial, the relabeling action is free, and distinct relabelings give distinct tables, so an orbit has exactly as many tables as there are relabelings (`lemma16_trivial_automorphisms`, `lemma16_relabeling_is_free`, `lemma16_orbit_listing_nodup`). Not formalized: that the relabelings of n states fixing one number `(n − 1)!`. That is the textbook count of permutations. |
 | Prop. I | "Analytic bridge" | Proved: `KTBridge.proposition_I`. Not formalized: that the signed units are a triad in the sense of the Kosmoplex axioms. `KTLean` is not imported. |
 | Prop. II | "Analytic bridge" | Not formalized. A cited thermodynamic bound. |
-| Prop. III | "Analytic bridge" | Cannot be formalized as stated: the operation `⋆` has no carrier set. |
+| Prop. III | "Analytic bridge" | Proved, once `⋆` is given a carrier and a definition: `KineticBlock.proposition_III` in `FDBRibosome/KineticBlock.lean`. See 5.3. |
 | Def. 2, filters F1 and F2 | `Machine.lean` | Written: `FDBRibosome/Machine.lean`, for deterministic tables as in `enum.c`. |
-| Def. 1; Defs. 3, 5, 6; certificates | `Task.lean`, `Admissibility.lean`, `CertificateCheck.lean` | **Absent.** Not written here: the encodings of μ, π and the rate constraints are design decisions. |
+| Def. 1; Defs. 3, 5, 6; certificates | `Task.lean`, `Admissibility.lean`, `CertificateCheck.lean` | **Absent.** Encoding decided 25 December 2026: integer or rational weights for μ, a cycle-delta predicate for π, Kirchhoff potentials with a stationary flux witness for the rate constraints. Not yet written. See 5.4. |
 | Axiom gate | `FDBRibosome/AxiomAudit.lean` | Written. Exact axiom list pinned per theorem with `#guard_msgs`. |
 | Prohibition 17 check | `scripts/check_prohibition17.py` | Written. Passes on all four files. |
 | `enum.c`, SHA-256 `1f379db4…` | In the repository | **Absent.** The hash cannot be checked against a file that is not there. |
@@ -182,14 +188,56 @@ The library is named `FDBRibosome`, so every `namespace` line contains it.
 The check script removes the library's own name before scanning. Either say
 so in the manuscript or rename the target.
 
+### 5.3 Proposition III: what was defined and what follows
+
+The carrier is `KineticBlock X`. An elementary block is a triple
+`(cert, gated, driven)`; a general block is a certificate with a list of
+gated, driven steps. `A ⋆ B` replaces the barrier of every step of `B` by
+the certificate of `A`, and is complete when `B` is.
+
+One modelling choice carries the result: a composite has a single barrier,
+so gating a composite lowers every barrier inside it. This follows the
+manuscript's own words for the right bracketing, "a single composite
+transition". Under the other reading, in which the inner gating survives,
+both bracketings are safe and the proposition's claim about the right
+bracketing does not hold.
+
+Proved for all blocks: the two bracketings differ only in which certificate
+gates the third block. On the left it is the second block's; on the right,
+the first block's (`star_left_steps`, `star_right_steps`). If the first two
+blocks share a certificate the bracketings are equal
+(`star_assoc_of_cert_eq`).
+
+Proved on a four-flag cycle microstate (fit, latched, joined, moved):
+
+* `(V ⋆ P) ⋆ S ≠ V ⋆ (P ⋆ S)`, with no axioms.
+* The left bracketing keeps "moved only after joined, joined only after
+  latched, latched only if fitting" on every reachable microstate.
+* The right bracketing reaches a microstate that has moved without joining.
+* The right bracketing still never joins without the latch.
+
+**One claim of the manuscript is not obtained.** The manuscript says the
+right bracketing permits "either unproofread incorporation or uncoupled
+pointer shift". The model gives the uncoupled shift only. Either narrow the
+sentence, or supply the two-stage verification model in which the first
+alternative arises.
+
+### 5.4 A constraint on the rate encoding
+
+Plain Lean 4.31 has a `Rat` type, but arithmetic on it does not reduce under
+`decide`: `(1/2 : Rat) + 1/3 = 5/6` fails. Kernel-checked certificates
+without `native_decide` therefore cannot be stated with `Rat` directly.
+Integer numerators and denominators with cross-multiplied equalities do
+reduce. Potentials and fluxes should be carried that way.
+
 ## 6. Counts on this branch
 
 | Target | Files | Theorems |
 |---|---|---|
 | `FDBLean`, original 25 modules | 25 | 353 |
-| `FDBLean`, new modules (`Traits`, `StericGauge`, `EditSequences`, `FlagshipSupplement`, `Flagship`, `FlagshipAxiomAudit`) | 6 | 47 |
+| `FDBLean`, new modules (`Traits`, `StericGauge`, `EditSequences`, `FlagshipSupplement`, `Flagship`, `FlagshipAxiomAudit`) | 6 | 51 |
 | `KTBridge` | 2 | 19 |
-| `FDBRibosome` | 3 | 38 |
+| `FDBRibosome` | 4 | 53 |
 
 ## 7. Not done
 

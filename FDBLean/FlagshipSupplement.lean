@@ -12,6 +12,8 @@ leave implicit or state only in part.
   The earlier theorem of that name is the arithmetic identity
   `22 = 7 + 7 + 7 + 1`; the statement here is about the sets.
 * Methods cites 152 codon-edit cases with a nonempty edit mask.
+* The 42 generic codons are `64 - 22`, and they are the `7 × 6` ordered
+  pairs of distinct nonzero `R` and `S` profiles.
 
 Trust rules: no `sorry`, no `native_decide`.
 -/
@@ -84,6 +86,54 @@ theorem homogeneous_decomposition (origin : Base) :
     (homogeneousUnion origin).card = 7 + 7 + 7 + 1 ∧
     (genericCodons origin).card = 42 := by
   cases origin <;> decide
+
+/-! ## The 42 generic codons as `7 × 6` -/
+
+/--
+A codon is generic exactly when its `R` and `S` profiles are nonzero and
+different. The `M` profile, their sum, is then nonzero as well.
+-/
+theorem mem_genericCodons_iff_profiles (origin : Base) (c : Codon) :
+    c ∈ genericCodons origin ↔
+      rProfileAt origin c ≠ zeroProfile ∧
+      sProfileAt origin c ≠ zeroProfile ∧
+      rProfileAt origin c ≠ sProfileAt origin c := by
+  revert c
+  cases origin <;> decide
+
+/-- There are seven nonzero profiles. -/
+theorem nonzero_profile_card :
+    (Finset.univ.filter
+      (fun r : CodonProfile => r ≠ zeroProfile)).card = 7 := by
+  decide
+
+/--
+Each of the seven nonzero `R` classes holds exactly six generic codons, and
+the zero class holds none.
+-/
+theorem generic_in_rFiber_card (origin : Base) (r : CodonProfile) :
+    ((genericCodons origin).filter
+      (fun c => rProfileAt origin c = r)).card =
+        if r = zeroProfile then 0 else 6 := by
+  revert r
+  cases origin <;> decide
+
+/--
+The generic codons number `64 - 22 = 42 = 7 × 6`: seven nonzero `R`
+classes, six generic codons in each.
+-/
+theorem generic_codons_seven_by_six (origin : Base) :
+    (genericCodons origin).card = 64 - 22 ∧
+    (genericCodons origin).card = 7 * 6 ∧
+    (Finset.univ.filter
+      (fun r : CodonProfile => r ≠ zeroProfile)).card = 7 ∧
+    (∀ r : CodonProfile, r ≠ zeroProfile →
+      ((genericCodons origin).filter
+        (fun c => rProfileAt origin c = r)).card = 6) := by
+  refine ⟨genericCodons_card origin, genericCodons_card origin,
+    nonzero_profile_card, ?_⟩
+  intro r hr
+  rw [generic_in_rFiber_card origin r, if_neg hr]
 
 /-! ## The 152 codon-edit cases -/
 

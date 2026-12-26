@@ -1,4 +1,5 @@
 import FDBRibosome.InferenceBounds
+import FDBRibosome.KineticBlock
 
 /-!
 # FDBRibosome.AxiomAudit
@@ -59,3 +60,19 @@ axioms, and several depend on none.
 /-- info: 'FDBRibosome.Machine.lemma16_orbit_listing_nodup' depends on axioms: [propext, Quot.sound] -/
 #guard_msgs in
 #print axioms FDBRibosome.Machine.lemma16_orbit_listing_nodup
+
+/-- info: 'FDBRibosome.KineticBlock.star_left_steps' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FDBRibosome.KineticBlock.star_left_steps
+
+/-- info: 'FDBRibosome.KineticBlock.star_right_steps' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FDBRibosome.KineticBlock.star_right_steps
+
+/-- info: 'FDBRibosome.KineticBlock.star_not_associative' does not depend on any axioms -/
+#guard_msgs in
+#print axioms FDBRibosome.KineticBlock.star_not_associative
+
+/-- info: 'FDBRibosome.KineticBlock.proposition_III' depends on axioms: [propext] -/
+#guard_msgs in
+#print axioms FDBRibosome.KineticBlock.proposition_III
