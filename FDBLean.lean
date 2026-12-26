@@ -1,13 +1,16 @@
 import FDBLean.Base
+import FDBLean.Traits
 import FDBLean.Involutions
 import FDBLean.KleinAction
 import FDBLean.Profiles
+import FDBLean.ForcedAlphabet
 import FDBLean.Codon
 import FDBLean.ThreeNet
 import FDBLean.HomogeneousSplit
 import FDBLean.Recoding
 import FDBLean.EditingTrichotomy
 import FDBLean.OriginNarrowing
+import FDBLean.TransformationLaws
 import FDBLean.ComplementToWobble
 import FDBLean.DNAAlphabet
 import FDBLean.RNADNATransport
@@ -21,3 +24,8 @@ import FDBLean.PositionalChargeLaw
 import FDBLean.FanoObstruction
 import FDBLean.MainTheoremChain
 import FDBLean.AxiomAudit
+import FDBLean.StericGauge
+import FDBLean.EditSequences
+import FDBLean.FlagshipSupplement
+import FDBLean.Flagship
+import FDBLean.FlagshipAxiomAudit

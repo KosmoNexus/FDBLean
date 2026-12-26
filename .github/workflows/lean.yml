@@ -1,0 +1,33 @@
+# Builds every Lean target on each push and pull request, then runs the
+# trust checks. A green run of this workflow on a commit is the recorded
+# full build of that commit.
+#
+# NOTE: this file was written without access to a GitHub runner and has not
+# been executed. Review it before relying on it.
+name: lean
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Installs the toolchain named in lean-toolchain, restores the Mathlib
+      # cache and runs `lake build` for the default targets.
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: "FDBLean KTBridge FDBRibosome"
+
+      - name: No sorry and no native_decide in proof code
+        run: python3 scripts/check_trust_rules.py .
+
+      - name: Ribosome target is blind (Prohibition 17)
+        run: python3 scripts/check_prohibition17.py .
+
+      - name: Import firewalls hold
+        run: python3 scripts/check_import_firewalls.py .

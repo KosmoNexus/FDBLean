@@ -97,6 +97,52 @@ def vzero : Vec where
   x0 := false
   x1 := false
   x2 := false
+/-- First standard basis vector of `F₂³`. -/
+def e0 : Vec where
+  x0 := true
+  x1 := false
+  x2 := false
+
+/-- Second standard basis vector of `F₂³`. -/
+def e1 : Vec where
+  x0 := false
+  x1 := true
+  x2 := false
+
+/-- Third standard basis vector of `F₂³`. -/
+def e2 : Vec where
+  x0 := false
+  x1 := false
+  x2 := true
+
+/--
+First diagonal point of the coordinate projective frame:
+`e0 + e1 = 110`.
+-/
+def diagonal01 : Vec :=
+  vadd e0 e1
+
+/--
+Second diagonal point of the coordinate projective frame:
+`e0 + e2 = 101`.
+-/
+def diagonal02 : Vec :=
+  vadd e0 e2
+
+/--
+Third diagonal point of the coordinate projective frame:
+`e1 + e2 = 011`.
+-/
+def diagonal12 : Vec :=
+  vadd e1 e2
+
+/--
+The diagonal line of the selected projective frame.
+
+Its nonzero vectors are `110`, `101`, and `011`.
+-/
+def frameDiagonal : Finset Vec :=
+  {vzero, diagonal01, diagonal02, diagonal12}
 
 /-- A concrete finite subset of `F₂³`. -/
 abbrev Sub := Finset Vec
@@ -141,6 +187,41 @@ theorem points_card :
 /-- `PG(2,2)` has seven projective lines. -/
 theorem lines_card :
     (subsOfDim 2).card = 7 := by
+  decide
+/-!
+## The diagonal line of the coordinate frame
+-/
+
+/--
+The three diagonal points sum to zero in characteristic two.
+Equivalently, any two sum to the third.
+-/
+theorem diagonal_points_sum_zero :
+    vadd diagonal01
+      (vadd diagonal02 diagonal12) =
+        vzero := by
+  rfl
+
+/--
+The frame diagonal is closed under Boolean-vector addition.
+-/
+theorem frameDiagonal_isSubspace :
+    isSubspace frameDiagonal := by
+  decide
+
+/--
+The frame diagonal has four vectors.
+-/
+theorem frameDiagonal_card :
+    frameDiagonal.card = 4 := by
+  decide
+
+/--
+The frame diagonal is one of the seven projective lines of
+`PG(2,2)`.
+-/
+theorem frameDiagonal_isLine :
+    frameDiagonal ∈ subsOfDim 2 := by
   decide
 
 /-!
@@ -367,6 +448,48 @@ theorem lines_missed :
     ((subsOfDim 2) \ reachedLines).card = 4 := by
   set_option maxHeartbeats 2000000 in
     decide
+/--
+The diagonal line is not a coordinate subspace.
+
+For example, it contains `110`, but erasing either of its nonzero
+coordinates produces a standard basis vector, which the diagonal
+line does not contain.
+-/
+theorem frameDiagonal_not_coordinate :
+    ¬ isCoordinate frameDiagonal := by
+  decide
+
+/--
+The edit dynamics cannot generate the diagonal line of the selected
+projective frame.
+-/
+theorem frameDiagonal_not_reached :
+    frameDiagonal ∉ reached := by
+  intro h
+  have hCoordinate :
+      isCoordinate frameDiagonal :=
+    reached_all_coordinate frameDiagonal h
+  exact frameDiagonal_not_coordinate hCoordinate
+
+/--
+In particular, the frame diagonal is not among the reachable
+projective lines.
+-/
+theorem frameDiagonal_not_reachedLine :
+    frameDiagonal ∉ reachedLines := by
+  intro h
+  exact frameDiagonal_not_reached
+    (Finset.mem_filter.mp h).1
+
+/--
+The frame diagonal is one of the four projective lines missed by
+the recoding dynamics.
+-/
+theorem frameDiagonal_mem_missedLines :
+    frameDiagonal ∈
+      ((subsOfDim 2) \ reachedLines) := by
+  exact Finset.mem_sdiff.mpr
+    ⟨frameDiagonal_isLine, frameDiagonal_not_reachedLine⟩
 
 /-!
 ## Concrete Boolean matrices
@@ -502,7 +625,164 @@ theorem preservingGL_card :
   set_option maxHeartbeats 10000000 in
   set_option maxRecDepth 100000 in
     decide
+/-!
+## Stabilizer of the selected projective frame
 
+Over `F₂`, each projective point has a unique nonzero vector
+representative. We may therefore represent a four-point projective
+frame directly as a finite set of vectors.
+-/
+
+/-- The fourth point `111` of the selected projective frame. -/
+def framePoint : Vec :=
+  vadd e0 (vadd e1 e2)
+
+/--
+The selected projective frame:
+
+`{100, 010, 001, 111}`.
+-/
+def selectedFrame : Finset Vec :=
+  {e0, e1, e2, framePoint}
+
+/-- The selected frame contains four distinct projective points. -/
+theorem selectedFrame_card :
+    selectedFrame.card = 4 := by
+  decide
+
+/-- The fourth frame point is the sum of the three basis points. -/
+theorem framePoint_eq_sum_basis :
+    framePoint = vadd e0 (vadd e1 e2) := by
+  rfl
+
+/--
+A matrix preserves the selected frame setwise when it permutes its
+four projective points.
+-/
+def preservesSelectedFrame
+    (M : Matrix3) :
+    Prop :=
+  selectedFrame.image (applyLin M) = selectedFrame
+
+instance preservesSelectedFrameDecidable
+    (M : Matrix3) :
+    Decidable (preservesSelectedFrame M) := by
+  unfold preservesSelectedFrame
+  infer_instance
+
+/--
+The invertible matrices preserving the selected frame setwise.
+-/
+def frameStabilizer :
+    Finset Matrix3 :=
+  glMatrices.filter preservesSelectedFrame
+
+/--
+The selected-frame stabilizer contains exactly 24 matrices.
+-/
+theorem frameStabilizer_card :
+    frameStabilizer.card = 24 := by
+  set_option maxHeartbeats 15000000 in
+  set_option maxRecDepth 100000 in
+    decide
+
+/--
+Every matrix in the frame stabilizer is an element of `GL(3,F₂)`.
+-/
+theorem frameStabilizer_subset_glMatrices :
+    ∀ M ∈ frameStabilizer,
+      M ∈ glMatrices := by
+  intro M hM
+  exact (Finset.mem_filter.mp hM).1
+
+/--
+The subgroup of the frame stabilizer fixing the fourth frame point
+`111`.
+-/
+def framePointStabilizer :
+    Finset Matrix3 :=
+  frameStabilizer.filter
+    (fun M => applyLin M framePoint = framePoint)
+
+/--
+The point stabilizer inside the selected-frame stabilizer has order 6.
+-/
+theorem framePointStabilizer_card :
+    framePointStabilizer.card = 6 := by
+  set_option maxHeartbeats 15000000 in
+  set_option maxRecDepth 100000 in
+    decide
+
+/--
+Every edit-reachability-preserving matrix preserves the selected
+frame and fixes its fourth point.
+-/
+theorem preservingGL_subset_framePointStabilizer :
+    ∀ M ∈ preservingGL,
+      M ∈ framePointStabilizer := by
+  set_option maxHeartbeats 20000000 in
+  set_option maxRecDepth 100000 in
+    decide
+
+/--
+Conversely, every selected-frame symmetry fixing `111` preserves the
+complete edit-reachable coordinate lattice.
+-/
+theorem framePointStabilizer_subset_preservingGL :
+    ∀ M ∈ framePointStabilizer,
+      M ∈ preservingGL := by
+  set_option maxHeartbeats 20000000 in
+  set_option maxRecDepth 100000 in
+    decide
+
+/--
+The edit-reachability stabilizer is exactly the stabilizer of `111`
+inside the selected-frame stabilizer.
+-/
+theorem preservingGL_eq_framePointStabilizer :
+    preservingGL = framePointStabilizer := by
+  apply Finset.Subset.antisymm
+  · intro M hM
+    exact preservingGL_subset_framePointStabilizer M hM
+  · intro M hM
+    exact framePointStabilizer_subset_preservingGL M hM
+
+/--
+The exact finite-set stabilizer chain has cardinalities
+`6 ⊂ 24 ⊂ 168`.
+-/
+theorem frame_stabilizer_chain :
+    preservingGL ⊆ frameStabilizer ∧
+    frameStabilizer ⊆ glMatrices ∧
+    preservingGL.card = 6 ∧
+    frameStabilizer.card = 24 ∧
+    glMatrices.card = 168 := by
+  constructor
+  · intro M hM
+    have hPoint :
+        M ∈ framePointStabilizer :=
+      preservingGL_subset_framePointStabilizer M hM
+    exact (Finset.mem_filter.mp hPoint).1
+  constructor
+  · exact frameStabilizer_subset_glMatrices
+  exact ⟨
+    preservingGL_card,
+    frameStabilizer_card,
+    glMatrices_card
+  ⟩
+
+/--
+The two cardinality steps have indices four and seven.
+-/
+theorem frame_stabilizer_cardinality_indices :
+    frameStabilizer.card / preservingGL.card = 4 ∧
+    glMatrices.card / frameStabilizer.card = 7 := by
+  rw [
+    preservingGL_card,
+    frameStabilizer_card,
+    glMatrices_card
+  ]
+  decide
 /--
 The remaining 162 collineations do not preserve the biological
 reachability structure.
