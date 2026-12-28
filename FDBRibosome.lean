@@ -1,3 +1,4 @@
 import FDBRibosome.Machine
 import FDBRibosome.InferenceBounds
+import FDBRibosome.KineticBlock
 import FDBRibosome.AxiomAudit

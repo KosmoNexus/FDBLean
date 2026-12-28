@@ -44,3 +44,4 @@ elab "#assert_standard_axioms " ids:ident+ : command => do
   FDBLean.steric_gauge_summary
   FDBLean.theorem7_for_sequences
   FDBLean.nonempty_admissible_edit_cases
+  FDBLean.generic_codons_seven_by_six
