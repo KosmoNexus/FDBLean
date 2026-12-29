@@ -1,6 +1,6 @@
 name = "FDBLean"
 version = "0.1.0"
-defaultTargets = ["fdblean"]
+defaultTargets = ["FDBLean", "KTBridge", "FDBRibosome"]
 
 [[require]]
 name = "mathlib"

@@ -1,4 +1,7 @@
 import FDBRibosome.Machine
 import FDBRibosome.InferenceBounds
 import FDBRibosome.KineticBlock
+import FDBRibosome.ReturningSlots
+import FDBRibosome.Task
+import FDBRibosome.ProductionBudget
 import FDBRibosome.AxiomAudit

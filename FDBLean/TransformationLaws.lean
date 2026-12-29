@@ -3,8 +3,11 @@ import FDBLean.OriginNarrowing
 /-!
 # FDBLean.TransformationLaws
 
-The transformation laws of the three codon profiles under recoding,
-stated at every origin, together with the polarity of the `M` law.
+The transformation laws of the three canonical codon profiles under
+readout recoding, stated at every canonical origin, together with the
+polarity of the `M` law. `S` here is the canonical readout label.
+`PhysicalEditing` supplies the physical A→I/C→U map and its separate
+physical M mask-recovery theorem.
 
 `EditingTrichotomy` states the `M` law with the `M` bit anchored at
 origin `A`, where it reads as a join (`editing_M_exact`), and recovers

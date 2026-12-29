@@ -1,4 +1,13 @@
-# Claim map: both manuscripts against the Lean source
+# Claim map: historical audit and current alignment
+
+**Current alignment (28 December 2026):** see
+[PAPER_TALK_ALIGNMENT.md](PAPER_TALK_ALIGNMENT.md) for the corrected physical
+editing/readout bridge, ordered execution, returning slots and production
+budget, and [PROOF_INVENTORY.json](PROOF_INVENTORY.json) for current counts.
+The dated audit below is retained as the record of the earlier manuscript
+comparison. Its uses of “now” refer to that audit, before the V3/V16b pass.
+
+## Historical audit: 25 December 2026
 
 Date: 25 December 2026. Audit base: `0b90abc`. The audit was merged into
 `forced-alphabet` as `6782431` (pull request 1). Sections 5 and 6 include the

@@ -7,12 +7,12 @@ The chemical profile tables `rBit`, `sBit`, and `mBit` are
 defined independently in `Traits.lean` from:
 
 * ring class,
-* hydrogen-bond class,
+* canonical reference-pair contact class,
 * amino/keto pairing-face class.
 
 Likewise, `tauC`, `tauT`, and `tauW` are independently defined
-from Watson–Crick complementation, transition substitution, and
-wobble pairing.
+from Watson–Crick complementation, transition substitution, and the
+completed wobble matching (including the algebraic A↔C edge).
 
 This module proves the stronger classification result:
 

@@ -5,6 +5,7 @@ import FDBLean.FanoObstruction
 import FDBLean.EditSequences
 import FDBLean.FlagshipSupplement
 import FDBLean.StericGauge
+import FDBLean.PhysicalEditing
 
 /-!
 # FDBLean.Flagship
@@ -183,11 +184,13 @@ theorem proposition_6 (origin : Base) :
 /-! ## Theorem 7 -/
 
 /--
-**Theorem 7 (the hydrolytic recoding trichotomy).**
-For one admissible edit: the ring bit is unchanged, the amino/keto bit
-moves only from amino to keto, and the hydrogen-bond bit flips at exactly
-the edited positions. The same three laws hold along any sequence of
-edits. Editing every position ends in `{G, U}³`, which is fixed by further
+**Theorem 7 (the canonical readout recoding trichotomy).**
+For one admissible edit in the canonical readout: the ring bit is unchanged,
+the amino/keto bit moves only from amino to keto, and the canonical S label
+flips at exactly the edited positions. Physical A→I preserves its specified
+reference-pair contact class; `editing_readout_bridge` and `PhysicalEditing`
+state the physical/readout distinction. The same three laws hold along
+any sequence of readout edits. Editing every position ends in `{G, U}³`, which is fixed by further
 editing and which is the zero class of the `M` profile at origin `G` and at
 origin `U`.
 -/
@@ -223,8 +226,8 @@ theorem theorem_7 :
 /-! ## Corollary 8 -/
 
 /--
-**Corollary 8 (profile transformation equations and edit recovery).**
-Relative to any origin, an admissible edit with mask `E` leaves the `R`
+**Corollary 8 (canonical readout transformation equations and edit recovery).**
+Relative to any canonical origin, an admissible edit with mask `E` leaves the `R`
 profile unchanged and adds `E` to the `M` and `S` profiles, so `E` is
 recovered from either. At origin `G` or `U` the `M` profile changes by a
 bitwise meet with the complement of `E`; at origin `A` or `C`, by a bitwise
@@ -262,7 +265,7 @@ theorem corollary_8 :
 /-! ## Corollary 9 -/
 
 /--
-**Corollary 9 (narrowing the natural origins to the wobble pair).**
+**Corollary 9 (narrowing canonical readout origins to the G/U pair).**
 The zero class of the `M` bit relative to an origin is `{G, U}` exactly
 when the origin is `G` or `U`, and those two origins are wobble partners.
 -/
@@ -276,14 +279,45 @@ theorem corollary_9 :
 /-! ## Proposition 10 -/
 
 /--
-**Proposition 10 (recoding intertwines Watson–Crick pairing with wobble).**
-On bases and on codons, recoding after complementation equals wobble after
-recoding.
+**Proposition 10 (canonical readout intertwines complement and completed wobble).**
+On canonical bases and codons, recoding after complementation equals the
+completed wobble matching after recoding. This identity is not a theorem
+about the physical pairing geometry of inosine.
 -/
 theorem proposition_10 :
     recodeBase ∘ tauC = tauW ∘ recodeBase ∧
     fullyRecodeCodon ∘ tauCCodon = tauWCodon ∘ fullyRecodeCodon :=
   ⟨recodeBase_comp_tauC, fullyRecodeCodon_comp_tauCCodon⟩
+
+/-! ## Physical editing and canonical readout -/
+
+open PhysicalEditing in
+/--
+The physical/readout bridge used to interpret Theorem 7 and Corollaries
+8–9. Physical edits commute with the declared canonical readout for any
+sequence of masks. Physical M recovers an admissible edit mask. The physical
+fixed alphabet contains inosine, and its reference-trait parity differs
+from the canonical four-base parity. The S label changed by readout is
+identified explicitly, without identifying the underlying molecules.
+-/
+theorem editing_readout_bridge :
+    (∀ x : EditedBase,
+      mrnaReadout (physicalEdit x) = recodeBase (mrnaReadout x)) ∧
+    (∀ (sites : List CodonProfile) (c : PhysicalCodon),
+      readoutCodon (editSeq sites c) = recodeSeq sites (readoutCodon c)) ∧
+    (∀ (sites : CodonProfile) (c : Codon), AdmissibleEditing sites c →
+      (fun i => Bool.xor (mBit (c i))
+        (physicalM (editCodon sites (embedCodon c) i))) = sites) ∧
+    (∀ x : EditedBase, physicalEdit x = x ↔
+      x = EditedBase.inosine ∨ x = EditedBase.canonical G ∨
+        x = EditedBase.canonical U) ∧
+    (∀ x : EditedBase, physicalParity x = true ↔ x = EditedBase.inosine) ∧
+    (∀ x : EditedBase,
+      rBit (mrnaReadout x) = physicalR x ∧
+      mBit (mrnaReadout x) = physicalM x ∧
+      (sBit (mrnaReadout x) ≠ referencePairStrong x ↔ x = EditedBase.inosine)) :=
+  ⟨readout_edit, readout_editSeq, physical_M_recovers_mask,
+    physical_fixed_iff, physical_parity_iff_inosine, readout_trait_boundary⟩
 
 /-! ## Proposition 11 -/
 

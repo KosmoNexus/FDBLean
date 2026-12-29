@@ -3,7 +3,9 @@ import FDBLean.Recoding
 /-!
 # FDBLean.EditingTrichotomy
 
-The formal profile behavior of admissible directed RNA deamination.
+The canonical readout-profile behavior of admissible directed RNA
+deamination. Physical A→I and the readout I↦G are distinguished in
+`PhysicalEditing`; this module concerns their four-base composite.
 
 At each edited codon position:
 
@@ -11,8 +13,9 @@ At each edited codon position:
 * the `M` profile changes from `false` to `true`;
 * the `S` profile flips.
 
-Thus the edit mask is recovered exactly from the pre/post `S`
-profile difference.
+Thus the edit mask is recovered exactly from the pre/post canonical
+readout `S` profile difference. Physical reference-pair S does not flip
+for A→I; physical M still records that edit.
 -/
 
 namespace FDBLean

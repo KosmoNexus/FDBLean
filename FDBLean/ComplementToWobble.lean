@@ -3,9 +3,11 @@ import FDBLean.OriginNarrowing
 /-!
 # FDBLean.ComplementToWobble
 
-Directed deamination transports Watson--Crick complementation on the
-four-base RNA alphabet to wobble pairing on the absorbing alphabet
-`{G,U}`.
+Canonical readout recoding intertwines Watson--Crick complementation on
+the four-base RNA alphabet with the completed wobble matching on `{G,U}`.
+This is an identity of canonical labels. It does not equate physical I
+with G or prove the geometry of an I-containing pair. `PhysicalEditing`
+proves the same identity with the physical map and mRNA readout explicit.
 
 At base level:
 
@@ -24,7 +26,7 @@ open Base
 -/
 
 /--
-Recoding transports Watson--Crick complementation into wobble pairing.
+Canonical readout recoding intertwines complementation and completed wobble.
 -/
 theorem recodeBase_tauC_eq_tauW_recodeBase
     (b : Base) :
@@ -119,8 +121,8 @@ theorem fullyRecodeCodon_absorbing
   exact full_recode_is_absorbing c
 
 /--
-On fully recoded codons, complementation inherited from the original
-alphabet appears exactly as wobble pairing.
+On fully recoded canonical labels, complementation inherited from the
+original alphabet appears as the completed wobble matching.
 -/
 theorem complement_becomes_wobble
     (c : Codon) :

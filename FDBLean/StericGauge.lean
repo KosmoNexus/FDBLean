@@ -10,6 +10,11 @@ The balanced ternary steric gauge of an ordered base pair,
 where the ring bit `R` is read as an integer (purine `0`, pyrimidine `1`)
 and the two ring bits are added as integers, not modulo 2.
 
+The domain is the canonical four-base alphabet. Here a "wobble pair" is
+an edge of the completed algebraic matching `tauW`, including A↔C.
+Gauge zero classifies opposite ring bits; it is not by itself a physical
+pairing-admissibility or stability criterion.
+
 The manuscript states the following in prose. This module proves each one.
 
 * The gauge takes exactly the values `-1`, `0`, `+1`.
