@@ -3,14 +3,16 @@ import FDBLean.EditingTrichotomy
 /-!
 # FDBLean.OriginNarrowing
 
-Repeated directed RNA deamination narrows the alphabet to the
-absorbing product bases `{G,U}`.
+Repeated canonical readout recoding narrows the four-base alphabet to
+`{G,U}`. This is a statement about the contextual readout of physical
+editing: physical inosine remains distinct, and the physical fixed set
+`{I,G,U}` is proved in `PhysicalEditing`.
 
 At codon scale, the absorbing set is therefore `{G,U}³`. This is
 exactly the zero `M`-profile fiber when the chosen origin is `G`
 or `U`, but not when the origin is `A` or `C`.
 
-The two admissible origins are exchanged by wobble pairing.
+The two canonical origins are exchanged by the completed wobble matching.
 -/
 
 namespace FDBLean

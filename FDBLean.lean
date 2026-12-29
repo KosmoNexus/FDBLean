@@ -26,6 +26,7 @@ import FDBLean.MainTheoremChain
 import FDBLean.AxiomAudit
 import FDBLean.StericGauge
 import FDBLean.EditSequences
+import FDBLean.PhysicalEditing
 import FDBLean.FlagshipSupplement
 import FDBLean.Flagship
 import FDBLean.FlagshipAxiomAudit

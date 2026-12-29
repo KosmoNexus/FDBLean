@@ -1,0 +1,1009 @@
+{
+  "counting_rule": "Named theorem/lemma declarations, comments excluded; no dependency sources.",
+  "targets": {
+    "FDBLean": {
+      "source_modules": 33,
+      "theorem_bearing_modules": 29,
+      "theorem_declarations": 422
+    },
+    "FDBRibosome": {
+      "source_modules": 8,
+      "theorem_bearing_modules": 6,
+      "theorem_declarations": 82
+    },
+    "KTBridge": {
+      "source_modules": 3,
+      "theorem_bearing_modules": 1,
+      "theorem_declarations": 19
+    }
+  },
+  "flagship_closure": {
+    "source_modules": 20,
+    "theorem_bearing_modules": 19,
+    "theorem_declarations": 305,
+    "modules": [
+      "FDBLean.Base",
+      "FDBLean.Codon",
+      "FDBLean.ComplementToWobble",
+      "FDBLean.EditSequences",
+      "FDBLean.EditingTrichotomy",
+      "FDBLean.FanoObstruction",
+      "FDBLean.Flagship",
+      "FDBLean.FlagshipSupplement",
+      "FDBLean.ForcedAlphabet",
+      "FDBLean.HomogeneousSplit",
+      "FDBLean.Involutions",
+      "FDBLean.KleinAction",
+      "FDBLean.OriginNarrowing",
+      "FDBLean.PhysicalEditing",
+      "FDBLean.Profiles",
+      "FDBLean.Recoding",
+      "FDBLean.StericGauge",
+      "FDBLean.ThreeNet",
+      "FDBLean.Traits",
+      "FDBLean.TransformationLaws"
+    ]
+  },
+  "modules": {
+    "FDBLean": {
+      "path": "FDBLean.lean",
+      "target": "FDBLean",
+      "theorems": [],
+      "imports": [
+        "FDBLean.Base",
+        "FDBLean.Traits",
+        "FDBLean.Involutions",
+        "FDBLean.KleinAction",
+        "FDBLean.Profiles",
+        "FDBLean.ForcedAlphabet",
+        "FDBLean.Codon",
+        "FDBLean.ThreeNet",
+        "FDBLean.HomogeneousSplit",
+        "FDBLean.Recoding",
+        "FDBLean.EditingTrichotomy",
+        "FDBLean.OriginNarrowing",
+        "FDBLean.TransformationLaws",
+        "FDBLean.ComplementToWobble",
+        "FDBLean.DNAAlphabet",
+        "FDBLean.RNADNATransport",
+        "FDBLean.TaggedNucleotide",
+        "FDBLean.PairClassification",
+        "FDBLean.ErrorControl",
+        "FDBLean.AminoAcid",
+        "FDBLean.StandardCode",
+        "FDBLean.Charge",
+        "FDBLean.PositionalChargeLaw",
+        "FDBLean.FanoObstruction",
+        "FDBLean.MainTheoremChain",
+        "FDBLean.AxiomAudit",
+        "FDBLean.StericGauge",
+        "FDBLean.EditSequences",
+        "FDBLean.PhysicalEditing",
+        "FDBLean.FlagshipSupplement",
+        "FDBLean.Flagship",
+        "FDBLean.FlagshipAxiomAudit"
+      ]
+    },
+    "FDBLean.AminoAcid": {
+      "path": "FDBLean/AminoAcid.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "card",
+        "abbreviation_injective",
+        "oneLetter_injective"
+      ],
+      "imports": [
+        "FDBLean.ErrorControl"
+      ]
+    },
+    "FDBLean.AxiomAudit": {
+      "path": "FDBLean/AxiomAudit.lean",
+      "target": "FDBLean",
+      "theorems": [],
+      "imports": [
+        "FDBLean.MainTheoremChain"
+      ]
+    },
+    "FDBLean.Base": {
+      "path": "FDBLean/Base.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "card_base",
+        "exhaustive"
+      ],
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    "FDBLean.Charge": {
+      "path": "FDBLean/Charge.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "charge_Arg",
+        "charge_Lys",
+        "charge_His",
+        "charge_Asp",
+        "charge_Glu",
+        "aminoAcidCharge_range",
+        "aminoAcidCharge_pos_iff",
+        "aminoAcidCharge_neg_iff",
+        "aminoAcidCharge_eq_zero_iff",
+        "chargeChange_self",
+        "chargeChange_reverse",
+        "chargeChange_add",
+        "translationProductCharge_aminoAcid",
+        "translationProductCharge_stop"
+      ],
+      "imports": [
+        "FDBLean.StandardCode"
+      ]
+    },
+    "FDBLean.Codon": {
+      "path": "FDBLean/Codon.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "card_codon",
+        "card_codonProfile",
+        "rProfileAt_originCodon",
+        "sProfileAt_originCodon",
+        "mProfileAt_originCodon",
+        "codon_profile_xor_law",
+        "mProfileAt_eq_xor",
+        "rs_codon_profile_injective",
+        "tauCCodon_involutive",
+        "tauTCodon_involutive",
+        "tauWCodon_involutive",
+        "tauCCodon_comp_tauTCodon"
+      ],
+      "imports": [
+        "FDBLean.Profiles"
+      ]
+    },
+    "FDBLean.ComplementToWobble": {
+      "path": "FDBLean/ComplementToWobble.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "recodeBase_tauC_eq_tauW_recodeBase",
+        "recodeBase_comp_tauC",
+        "recoded_complement_pair_absorbing",
+        "recoded_complement_is_wobble_partner",
+        "fullyRecodeCodon_apply",
+        "fullyRecodeCodon_tauC",
+        "fullyRecodeCodon_comp_tauCCodon",
+        "fullyRecodeCodon_absorbing",
+        "complement_becomes_wobble"
+      ],
+      "imports": [
+        "FDBLean.OriginNarrowing"
+      ]
+    },
+    "FDBLean.DNAAlphabet": {
+      "path": "FDBLean/DNAAlphabet.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "tauC_involutive",
+        "tauT_involutive",
+        "tauW_involutive",
+        "tauC_tauT_commute",
+        "tauC_comp_tauT_eq_tauW",
+        "tauT_comp_tauC_eq_tauW",
+        "card"
+      ],
+      "imports": [
+        "FDBLean.ComplementToWobble"
+      ]
+    },
+    "FDBLean.EditSequences": {
+      "path": "FDBLean/EditSequences.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "recodeCodon_comp",
+        "recodeSeq_eq_single",
+        "rBit_recodeCodon",
+        "mBit_recodeCodon_of_true",
+        "sBit_recodeCodon_ne_iff",
+        "mBit_recodeCodon_ne_iff",
+        "recodeSeq_preserves_R",
+        "recodeSeq_M_monotone",
+        "recodeSeq_S_tracks_edits",
+        "recodeSeq_M_tracks_edits",
+        "recodeCodon_fullMask_keto",
+        "recodeSeq_fixed_of_keto",
+        "recodeSeq_then_full",
+        "theorem7_for_sequences"
+      ],
+      "imports": [
+        "FDBLean.Recoding"
+      ]
+    },
+    "FDBLean.EditingTrichotomy": {
+      "path": "FDBLean/EditingTrichotomy.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "rBit_recodeBase",
+        "sBit_recodeBase_ne_iff",
+        "mBit_recodeBase_source_true",
+        "mBit_recodeBase_monotone",
+        "mBit_recodeBase_true",
+        "editing_preserves_R",
+        "editing_M_exact",
+        "editing_M_monotone",
+        "editing_S_exact",
+        "editing_S_changes_iff",
+        "editing_mask_recovered_by_S",
+        "editing_trichotomy"
+      ],
+      "imports": [
+        "FDBLean.Recoding"
+      ]
+    },
+    "FDBLean.ErrorControl": {
+      "path": "FDBLean/ErrorControl.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "transition_pair_is_mismatch",
+        "complement_pair_is_mismatch",
+        "wobble_pair_is_mismatch",
+        "transition_pair_ring_preserving",
+        "complement_pair_ring_reversing",
+        "wobble_pair_ring_reversing",
+        "ring_preserving_iff_transition",
+        "ring_reversing_iff_complement_or_wobble",
+        "mismatch_ring_modes_disjoint",
+        "mismatch_ring_modes_exhaustive",
+        "complement_controlled_of_ring_reversing",
+        "wobble_controlled_of_ring_reversing",
+        "transition_tolerated_of_ring_preserving",
+        "formal_error_control_stratification"
+      ],
+      "imports": [
+        "FDBLean.PairClassification"
+      ]
+    },
+    "FDBLean.FanoObstruction": {
+      "path": "FDBLean/FanoObstruction.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "get_zero",
+        "get_one",
+        "get_two",
+        "points_card",
+        "lines_card",
+        "diagonal_points_sum_zero",
+        "frameDiagonal_isSubspace",
+        "frameDiagonal_card",
+        "frameDiagonal_isLine",
+        "editableBool_eq_true_iff",
+        "coordinateSubspace_isSubspace",
+        "reachable_isSubspace",
+        "editableSupport_codonForSupport",
+        "reached_eq_coordinateSubspaces",
+        "reached_card",
+        "reachedPoints_card",
+        "reachedLines_card",
+        "coordinateSubspace_isCoordinate",
+        "reached_all_coordinate",
+        "lines_missed",
+        "frameDiagonal_not_coordinate",
+        "frameDiagonal_not_reached",
+        "frameDiagonal_not_reachedLine",
+        "frameDiagonal_mem_missedLines",
+        "glMatrices_card",
+        "permutationMatrices_card",
+        "preservingGL_card",
+        "selectedFrame_card",
+        "framePoint_eq_sum_basis",
+        "frameStabilizer_card",
+        "frameStabilizer_subset_glMatrices",
+        "framePointStabilizer_card",
+        "preservingGL_subset_framePointStabilizer",
+        "framePointStabilizer_subset_preservingGL",
+        "preservingGL_eq_framePointStabilizer",
+        "frame_stabilizer_chain",
+        "frame_stabilizer_cardinality_indices",
+        "unrealized_collineations",
+        "fano_obstruction_summary"
+      ],
+      "imports": [
+        "FDBLean.Recoding"
+      ]
+    },
+    "FDBLean.Flagship": {
+      "path": "FDBLean/Flagship.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "proposition_1",
+        "proposition_2",
+        "theorem_3",
+        "theorem_4",
+        "theorem_5",
+        "proposition_6",
+        "theorem_7",
+        "corollary_8",
+        "corollary_9",
+        "proposition_10",
+        "editing_readout_bridge",
+        "permutationMatrices_subset_preservingGL",
+        "preservingGL_eq_permutationMatrices",
+        "proposition_11"
+      ],
+      "imports": [
+        "FDBLean.ForcedAlphabet",
+        "FDBLean.TransformationLaws",
+        "FDBLean.ComplementToWobble",
+        "FDBLean.FanoObstruction",
+        "FDBLean.EditSequences",
+        "FDBLean.FlagshipSupplement",
+        "FDBLean.StericGauge",
+        "FDBLean.PhysicalEditing"
+      ]
+    },
+    "FDBLean.FlagshipAxiomAudit": {
+      "path": "FDBLean/FlagshipAxiomAudit.lean",
+      "target": "FDBLean",
+      "theorems": [],
+      "imports": [
+        "FDBLean.Flagship"
+      ]
+    },
+    "FDBLean.FlagshipSupplement": {
+      "path": "FDBLean/FlagshipSupplement.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "tau_pairwise_distinct",
+        "rProfile_fiber_card",
+        "sProfile_fiber_card",
+        "mProfile_fiber_card",
+        "profile_fibers_eight_by_eight",
+        "homogeneous_decomposition",
+        "mem_genericCodons_iff_profiles",
+        "nonzero_profile_card",
+        "generic_in_rFiber_card",
+        "generic_codons_seven_by_six",
+        "admissibleEditing_iff",
+        "nonempty_admissible_edit_cases"
+      ],
+      "imports": [
+        "FDBLean.Recoding"
+      ]
+    },
+    "FDBLean.ForcedAlphabet": {
+      "path": "FDBLean/ForcedAlphabet.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "rs_profile_surjective",
+        "rs_profile_bijective",
+        "chemical_profile_rank_two",
+        "tauC_preserves_exactly_S",
+        "tauT_preserves_exactly_R",
+        "tauW_preserves_exactly_M",
+        "named_relations_are_fixed_point_free_involutions",
+        "fixed_point_free_involution_classification",
+        "no_fourth_fixed_point_free_involution",
+        "canonical_alphabet_forces_klein_structure"
+      ],
+      "imports": [
+        "FDBLean.Profiles"
+      ]
+    },
+    "FDBLean.HomogeneousSplit": {
+      "path": "FDBLean/HomogeneousSplit.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "originCodon_mem_homogeneousR",
+        "originCodon_mem_homogeneousS",
+        "originCodon_mem_homogeneousM",
+        "homogeneousR_card",
+        "homogeneousS_card",
+        "homogeneousM_card",
+        "homogeneousR_inter_homogeneousS",
+        "homogeneousR_inter_homogeneousM",
+        "homogeneousS_inter_homogeneousM",
+        "homogeneous_triple_intersection",
+        "homogeneous_pairwise_intersection_card",
+        "homogeneousUnion_card",
+        "homogeneous_twenty_two_decomposition",
+        "genericCodons_card",
+        "codon_twenty_two_forty_two_split",
+        "homogeneous_generic_disjoint",
+        "homogeneous_union_generic",
+        "mem_genericCodons_iff"
+      ],
+      "imports": [
+        "FDBLean.ThreeNet"
+      ]
+    },
+    "FDBLean.Involutions": {
+      "path": "FDBLean/Involutions.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "tauC_involutive",
+        "tauT_involutive",
+        "tauW_involutive",
+        "tauC_fixed_point_free",
+        "tauT_fixed_point_free",
+        "tauW_fixed_point_free",
+        "tauC_tauT_commute",
+        "tauC_comp_tauT_eq_tauW",
+        "tauT_comp_tauC_eq_tauW"
+      ],
+      "imports": [
+        "FDBLean.Base"
+      ]
+    },
+    "FDBLean.KleinAction": {
+      "path": "FDBLean/KleinAction.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "card",
+        "e_mul",
+        "mul_e",
+        "mul_assoc",
+        "mul_comm",
+        "self_inverse",
+        "mul_left_cancel",
+        "c_ne_t",
+        "c_ne_w",
+        "t_ne_w",
+        "c_mul_t",
+        "kleinAct_identity",
+        "kleinAct_mul",
+        "kleinAct_c",
+        "kleinAct_t",
+        "kleinAct_w",
+        "kleinAct_free",
+        "kleinAct_exists",
+        "kleinAct_transporter_unique",
+        "kleinAct_unique",
+        "kleinAct_transitive",
+        "nucleotide_alphabet_is_klein_torsor",
+        "biochemical_composition_from_action"
+      ],
+      "imports": [
+        "FDBLean.Involutions"
+      ]
+    },
+    "FDBLean.MainTheoremChain": {
+      "path": "FDBLean/MainTheoremChain.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "mainTheoremChain"
+      ],
+      "imports": [
+        "FDBLean.ForcedAlphabet",
+        "FDBLean.FanoObstruction",
+        "FDBLean.PositionalChargeLaw"
+      ]
+    },
+    "FDBLean.OriginNarrowing": {
+      "path": "FDBLean/OriginNarrowing.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "absorbingBase_iff",
+        "absorbingBase_G",
+        "absorbingBase_U",
+        "not_absorbingBase_A",
+        "not_absorbingBase_C",
+        "absorbingCodon_iff",
+        "full_recode_is_absorbing",
+        "absorbingCodon_iff_full_recode_fixed",
+        "mBitAt_G_zero_iff",
+        "mBitAt_U_zero_iff",
+        "mProfileAt_G_zero_iff_absorbing",
+        "mProfileAt_U_zero_iff_absorbing",
+        "origin_narrowing",
+        "tauW_G_eq_U",
+        "tauW_U_eq_G",
+        "narrowed_origins_form_wobble_pair"
+      ],
+      "imports": [
+        "FDBLean.EditingTrichotomy"
+      ]
+    },
+    "FDBLean.PairClassification": {
+      "path": "FDBLean/PairClassification.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "classifyPair_eq_none_iff",
+        "classifyPair_eq_complement_iff",
+        "classifyPair_eq_wobble_iff",
+        "classifyPair_eq_transition_iff",
+        "classifyPair_symmetric",
+        "distinct_pair_classified",
+        "distinct_pair_class_unique",
+        "complementPairSet_card",
+        "wobblePairSet_card",
+        "transitionPairSet_card",
+        "pair_sets_pairwise_disjoint",
+        "allDistinctPairSet_card",
+        "allDistinctPairSet_complete",
+        "mismatch_classification",
+        "dnaRBit_tauC",
+        "dnaRBit_tauW",
+        "dnaRBit_tauT",
+        "complement_pair_inverts_ring_class",
+        "wobble_pair_inverts_ring_class",
+        "transition_pair_preserves_ring_class",
+        "pair_classification_with_ring_behavior"
+      ],
+      "imports": [
+        "FDBLean.TaggedNucleotide"
+      ]
+    },
+    "FDBLean.PhysicalEditing": {
+      "path": "FDBLean/PhysicalEditing.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "readout_embed",
+        "readout_edit",
+        "readout_not_injective",
+        "physicalEdit_idempotent",
+        "physical_fixed_iff",
+        "readout_fixed_iff",
+        "readout_trait_boundary",
+        "physical_edit_traits",
+        "physical_parity_iff_inosine",
+        "physical_edit_parity",
+        "readout_editCodon",
+        "readout_editSeq",
+        "physical_and_readout_editing",
+        "physical_M_recovers_mask",
+        "full_edit_fixed_iff",
+        "full_edit_closure",
+        "readout_complement_transport"
+      ],
+      "imports": [
+        "FDBLean.ComplementToWobble",
+        "FDBLean.EditSequences"
+      ]
+    },
+    "FDBLean.PositionalChargeLaw": {
+      "path": "FDBLean/PositionalChargeLaw.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "editAAt_same",
+        "editAAt_other",
+        "editAAt_idempotent",
+        "aminoAcidCharge_eq_chargeUnits_half",
+        "chargeChange_eq_chargeUnitChange_half",
+        "first_position_charge_units_nonpositive",
+        "second_position_charge_units_nonnegative",
+        "third_position_charge_units_zero",
+        "first_position_charge_nonpositive",
+        "second_position_charge_nonnegative",
+        "third_position_charge_zero",
+        "positional_charge_law"
+      ],
+      "imports": [
+        "FDBLean.Charge"
+      ]
+    },
+    "FDBLean.Profiles": {
+      "path": "FDBLean/Profiles.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "profile_xor_law",
+        "profile_total_xor_zero",
+        "rBit_tauT",
+        "sBit_tauT",
+        "mBit_tauT",
+        "rBit_tauC",
+        "sBit_tauC",
+        "mBit_tauC",
+        "rBit_tauW",
+        "sBit_tauW",
+        "mBit_tauW",
+        "rs_profile_injective",
+        "rm_profile_injective",
+        "sm_profile_injective",
+        "rBitAt_origin",
+        "sBitAt_origin",
+        "mBitAt_origin",
+        "relative_profile_xor_law",
+        "relative_rs_profile_injective"
+      ],
+      "imports": [
+        "FDBLean.Traits",
+        "FDBLean.KleinAction"
+      ]
+    },
+    "FDBLean.RNADNATransport": {
+      "path": "FDBLean/RNADNATransport.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "dnaToRNA_rnaToDNA",
+        "rnaToDNA_dnaToRNA",
+        "rnaToDNA_injective",
+        "rnaToDNA_surjective",
+        "rnaToDNA_tauC",
+        "rnaToDNA_tauT",
+        "rnaToDNA_tauW",
+        "dnaToRNA_tauC",
+        "dnaToRNA_tauT",
+        "dnaToRNA_tauW",
+        "rnaToDNA_comp_tauC",
+        "rnaToDNA_comp_tauT",
+        "rnaToDNA_comp_tauW",
+        "dnaCodonToRNA_rnaCodonToDNA",
+        "rnaCodonToDNA_dnaCodonToRNA",
+        "card_dnaCodon",
+        "card_rnaCodon_eq_card_dnaCodon",
+        "rnaCodonToDNA_tauC",
+        "rnaCodonToDNA_tauT",
+        "rnaCodonToDNA_tauW",
+        "rna_dna_geometry_preserved"
+      ],
+      "imports": [
+        "FDBLean.DNAAlphabet"
+      ]
+    },
+    "FDBLean.Recoding": {
+      "path": "FDBLean/Recoding.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "recodeBase_A",
+        "recodeBase_C",
+        "recodeBase_G",
+        "recodeBase_U",
+        "recodeBase_idempotent",
+        "recodeBase_ne_A",
+        "recodeBase_ne_C",
+        "recodeBase_ne_iff",
+        "recodeBase_eq_self_iff",
+        "recodeBase_eq_G_or_U",
+        "recodeCodon_at_selected",
+        "recodeCodon_at_unselected",
+        "admissible_recode_selected_eq_G_or_U",
+        "admissible_recode_selected_A_eq_G",
+        "admissible_recode_selected_C_eq_U",
+        "admissible_recode_selected_ne",
+        "recodeCodon_idempotent",
+        "recodeCodon_zero"
+      ],
+      "imports": [
+        "FDBLean.HomogeneousSplit"
+      ]
+    },
+    "FDBLean.StandardCode": {
+      "path": "FDBLean/StandardCode.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "standardCode_eq_stop_iff",
+        "standard_stop_codon_count",
+        "standard_amino_acid_codon_count",
+        "standardCode_exhaustive",
+        "aminoAcid_ne_stop"
+      ],
+      "imports": [
+        "FDBLean.AminoAcid"
+      ]
+    },
+    "FDBLean.StericGauge": {
+      "path": "FDBLean/StericGauge.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "stericGauge_range",
+        "stericGauge_symm",
+        "stericGauge_eq_one_iff",
+        "stericGauge_eq_neg_one_iff",
+        "stericGauge_eq_zero_iff",
+        "stericGauge_tauC",
+        "stericGauge_tauW",
+        "stericGauge_tauT",
+        "stericGauge_tauT_ne_zero",
+        "stericGauge_self_ne_zero",
+        "stericGauge_eq_zero_iff_complement_or_wobble",
+        "steric_gauge_summary"
+      ],
+      "imports": [
+        "FDBLean.Profiles"
+      ]
+    },
+    "FDBLean.TaggedNucleotide": {
+      "path": "FDBLean/TaggedNucleotide.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "flip_involutive",
+        "card",
+        "card_taggedNucleotide",
+        "taggedAsRNA_tagRNA",
+        "taggedAsDNA_tagDNA",
+        "tagRNA_injective",
+        "tagDNA_injective",
+        "tagRNA_ne_tagDNA",
+        "taggedTauC_involutive",
+        "taggedTauT_involutive",
+        "taggedTauW_involutive",
+        "taggedPolymerFlip_involutive",
+        "taggedTauC_preserves_tag",
+        "taggedTauT_preserves_tag",
+        "taggedTauW_preserves_tag",
+        "taggedPolymerFlip_commutes_tauC",
+        "taggedPolymerFlip_commutes_tauT",
+        "taggedPolymerFlip_commutes_tauW",
+        "tagged_nucleotide_is_eight_state_product"
+      ],
+      "imports": [
+        "FDBLean.RNADNATransport"
+      ]
+    },
+    "FDBLean.ThreeNet": {
+      "path": "FDBLean/ThreeNet.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "rBitAt_baseFromRSAt",
+        "sBitAt_baseFromRSAt",
+        "baseFromRSAt_profiles",
+        "rProfileAt_codonFromRSAt",
+        "sProfileAt_codonFromRSAt",
+        "rs_fibers_unique_intersection",
+        "relative_rm_profile_injective",
+        "relative_sm_profile_injective",
+        "rm_codon_profile_injective",
+        "sm_codon_profile_injective",
+        "rProfileAt_codonFromRMAt",
+        "mProfileAt_codonFromRMAt",
+        "rm_fibers_unique_intersection",
+        "sProfileAt_codonFromSMAt",
+        "mProfileAt_codonFromSMAt",
+        "sm_fibers_unique_intersection",
+        "codon_profiles_pairwise_transverse"
+      ],
+      "imports": [
+        "FDBLean.Codon"
+      ]
+    },
+    "FDBLean.Traits": {
+      "path": "FDBLean/Traits.lean",
+      "target": "FDBLean",
+      "theorems": [],
+      "imports": [
+        "FDBLean.Base"
+      ]
+    },
+    "FDBLean.TransformationLaws": {
+      "path": "FDBLean/TransformationLaws.lean",
+      "target": "FDBLean",
+      "theorems": [
+        "mBit_source_false",
+        "rBitAt_recodeBase",
+        "sBitAt_recodeBase_source",
+        "mBitAt_recodeBase_source",
+        "mBitAt_G_recodeBase",
+        "mBitAt_U_recodeBase",
+        "mBitAt_A_recodeBase",
+        "mBitAt_C_recodeBase",
+        "mBitAt_G_source_true",
+        "mBitAt_U_source_true",
+        "editing_preserves_R_at",
+        "editing_S_xor_at",
+        "editing_M_xor",
+        "editing_M_xor_at",
+        "editing_M_meet_at_G",
+        "editing_M_meet_at_U",
+        "editing_M_meet_at_admissible",
+        "edit_support_subset_M_support_at_G",
+        "edit_support_subset_M_support_at_U",
+        "editing_M_join_at_A",
+        "editing_M_join_at_C",
+        "editing_M_join_at_excluded",
+        "M_meet_form_fails_at_A",
+        "M_join_form_fails_at_G",
+        "editing_mask_recovered_by_M",
+        "editing_mask_recovered_by_M_at",
+        "editing_mask_recovered_by_S_at",
+        "transformation_laws_at",
+        "edit_mask_recovered_at",
+        "mProfileAt_meet_at_admissible",
+        "full_recode_mProfileAt_G_zero",
+        "full_recode_mProfileAt_U_zero"
+      ],
+      "imports": [
+        "FDBLean.OriginNarrowing"
+      ]
+    },
+    "FDBRibosome": {
+      "path": "FDBRibosome.lean",
+      "target": "FDBRibosome",
+      "theorems": [],
+      "imports": [
+        "FDBRibosome.Machine",
+        "FDBRibosome.InferenceBounds",
+        "FDBRibosome.KineticBlock",
+        "FDBRibosome.ReturningSlots",
+        "FDBRibosome.Task",
+        "FDBRibosome.ProductionBudget",
+        "FDBRibosome.AxiomAudit"
+      ]
+    },
+    "FDBRibosome.AxiomAudit": {
+      "path": "FDBRibosome/AxiomAudit.lean",
+      "target": "FDBRibosome",
+      "theorems": [],
+      "imports": [
+        "FDBRibosome.InferenceBounds",
+        "FDBRibosome.KineticBlock",
+        "FDBRibosome.ReturningSlots",
+        "FDBRibosome.Task",
+        "FDBRibosome.ProductionBudget"
+      ]
+    },
+    "FDBRibosome.InferenceBounds": {
+      "path": "FDBRibosome/InferenceBounds.lean",
+      "target": "FDBRibosome",
+      "theorems": [
+        "nodup_subset_length_le",
+        "subset_of_length_le",
+        "prop9_lower_bound",
+        "prop9_equality_iff_exhaustive",
+        "coarsen_surjective",
+        "prop10_coarsening_cannot_add_classes",
+        "restrict_run_val",
+        "restrict_trace",
+        "restrict_reach",
+        "restrict_F1",
+        "lemma16_F1",
+        "F2_iff_productiveCycleAt_reset",
+        "restrict_F2",
+        "reset_unreachable_from_productive_cycle",
+        "lemma16_F2_corrected",
+        "productiveCycleAt_iff_productiveWalk",
+        "ProductiveWalk.trans",
+        "altCount_bound_aux",
+        "lemma16_F2_alternation_bound",
+        "lemma16_F2_dichotomy",
+        "driftMachine_F1",
+        "driftMachine_run_true",
+        "driftMachine_not_F2",
+        "driftMachine_commits",
+        "driftMachine_advances",
+        "driftMachine_unbounded",
+        "lemma16_F2_clause_as_worded_fails",
+        "IsAut.fixes_reachable",
+        "lemma16_trivial_automorphisms",
+        "lemma16_relabeling_is_free",
+        "Relabeling.eq_of_to_eq",
+        "lemma16_orbit_listing_nodup"
+      ],
+      "imports": [
+        "FDBRibosome.Machine"
+      ]
+    },
+    "FDBRibosome.KineticBlock": {
+      "path": "FDBRibosome/KineticBlock.lean",
+      "target": "FDBRibosome",
+      "theorems": [
+        "regate_append",
+        "regate_regate",
+        "star_left_steps",
+        "star_right_steps",
+        "star_cert",
+        "star_assoc_of_cert_eq",
+        "Reaches.invariant",
+        "enabled_differ",
+        "star_not_associative",
+        "left_step_keeps_coupled",
+        "left_bracketing_coupled",
+        "right_bracketing_uncoupled",
+        "right_step_keeps_proofread",
+        "right_bracketing_still_proofread",
+        "proposition_III"
+      ],
+      "imports": []
+    },
+    "FDBRibosome.Machine": {
+      "path": "FDBRibosome/Machine.lean",
+      "target": "FDBRibosome",
+      "theorems": [
+        "run_append",
+        "trace_append",
+        "Reach.run",
+        "reach_iff_run",
+        "repin_run",
+        "repin_trace"
+      ],
+      "imports": []
+    },
+    "FDBRibosome.ProductionBudget": {
+      "path": "FDBRibosome/ProductionBudget.lean",
+      "target": "FDBRibosome",
+      "theorems": [
+        "budget_of_demand_capacity",
+        "budget_iff_cost_le",
+        "cost_le_of_demand_capacity",
+        "demand_mono_cost",
+        "demand_mono_growth",
+        "demand_of_zero_growth",
+        "budget_of_zero_growth",
+        "zero_growth_cost_unbounded"
+      ],
+      "imports": []
+    },
+    "FDBRibosome.ReturningSlots": {
+      "path": "FDBRibosome/ReturningSlots.lean",
+      "target": "FDBRibosome",
+      "theorems": [
+        "returningSlot_iff_closed_walk",
+        "returningSlot_of_mem_trace",
+        "closed_trace_of_returningSlot",
+        "F2_iff_returning_slots",
+        "withOutputs_run",
+        "withOutputs_F1",
+        "withOutputs_returningSlot",
+        "F2_iff_of_agree_on_returning_slots"
+      ],
+      "imports": [
+        "FDBRibosome.Machine"
+      ]
+    },
+    "FDBRibosome.Task": {
+      "path": "FDBRibosome/Task.lean",
+      "target": "FDBRibosome",
+      "theorems": [
+        "scan_append",
+        "scan_balance",
+        "closed_balance",
+        "oneGroup_effect",
+        "no_commit_of_both_phases",
+        "CouplingCertificate.scan_run",
+        "CouplingCertificate.strictCoupling",
+        "StrictCoupling.prefix_balance",
+        "StrictCoupling.reset_clear",
+        "StrictCoupling.reset_balance",
+        "StrictCoupling.not_subsingleton",
+        "orderedControl_productive_and_coupled",
+        "productive_filters_do_not_imply_strictCoupling"
+      ],
+      "imports": [
+        "FDBRibosome.Machine",
+        "FDBRibosome.ReturningSlots"
+      ]
+    },
+    "KTBridge": {
+      "path": "KTBridge.lean",
+      "target": "KTBridge",
+      "theorems": [],
+      "imports": [
+        "KTBridge.SignForgetful",
+        "KTBridge.AxiomAudit"
+      ]
+    },
+    "KTBridge.AxiomAudit": {
+      "path": "KTBridge/AxiomAudit.lean",
+      "target": "KTBridge",
+      "theorems": [],
+      "imports": [
+        "KTBridge.SignForgetful",
+        "FDBLean.FlagshipAxiomAudit"
+      ]
+    },
+    "KTBridge.SignForgetful": {
+      "path": "KTBridge/SignForgetful.lean",
+      "target": "KTBridge",
+      "theorems": [
+        "card",
+        "mul_assoc",
+        "one_mul",
+        "mul_one",
+        "exists_inverse",
+        "imaginary_sq",
+        "cyclic_products",
+        "anticommute",
+        "not_commutative",
+        "center_eq_signs",
+        "sq_eq_one_iff",
+        "forgetSign_mul",
+        "forgetSign_surjective",
+        "forgetSign_eq_iff",
+        "forgetSign_kernel",
+        "forgetSign_sq",
+        "no_multiplicative_section",
+        "axes_act_as_base_relations",
+        "proposition_I"
+      ],
+      "imports": [
+        "FDBLean.StericGauge"
+      ]
+    }
+  }
+}

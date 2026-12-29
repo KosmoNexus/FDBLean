@@ -1,6 +1,6 @@
 name = "FDBLean"
 version = "0.1.0"
-defaultTargets = ["fdblean"]
+defaultTargets = ["FDBLean", "KTBridge", "FDBRibosome"]
 
 [[require]]
 name = "mathlib"
@@ -10,9 +10,6 @@ rev = "v4.31.0"
 [[lean_lib]]
 name = "FDBLean"
 
-[[lean_exe]]
-name = "fdblean"
-root = "Main"
 # Bridge statements that connect the genetic-code development to the
 # signed triad. Imports FDBLean; nothing in FDBLean imports it.
 [[lean_lib]]
@@ -22,3 +19,7 @@ name = "KTBridge"
 # itself, so it builds without Mathlib.
 [[lean_lib]]
 name = "FDBRibosome"
+
+[[lean_exe]]
+name = "fdblean"
+root = "Main"

@@ -5,8 +5,10 @@ import FDBLean.Recoding
 
 Theorem 7 of the manuscript speaks of "any sequence of edits". The earlier
 modules prove the trichotomy for a single edit mask. This module closes the
-gap: any sequence of edit masks equals one edit by the union of the masks,
-and the three laws hold along the whole sequence.
+gap: any sequence of canonical readout edit masks equals one edit by the
+union of the masks, and the three laws hold along the whole sequence.
+`PhysicalEditing.readout_editSeq` relates these sequences to physical
+A→I/C→U editing; S tracking here concerns canonical readout labels.
 
 Nothing here assumes admissibility. A mask may select a position that is
 already keto; such a selection changes nothing, and the laws below are
@@ -121,7 +123,7 @@ theorem recodeSeq_M_tracks_edits
 def fullMask : CodonProfile :=
   fun _ => true
 
-/-- Editing every position leaves only `G` and `U`. -/
+/-- The canonical readout after editing every position contains only `G` and `U`. -/
 theorem recodeCodon_fullMask_keto (c : Codon) (i : Fin 3) :
     recodeCodon fullMask c i = G ∨ recodeCodon fullMask c i = U := by
   cases hc : c i <;> simp [recodeCodon, fullMask, recodeBase, hc]

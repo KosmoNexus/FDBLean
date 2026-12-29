@@ -1,106 +1,106 @@
 # FDBLean — Formal Deductive Biology in Lean 4
 
-FDBLean formalizes finite structural claims about nucleotide alphabets, codons,
-directed RNA editing, genetic-code translation, and selected biochemical
-classification laws. The goal is to make the exact boundary between a proven
-mathematical consequence and an empirical biological assumption inspectable.
+FDBLean makes the structural premises and consequences of biological models
+inspectable. The genetic-code development studies canonical nucleotide geometry
+and directed editing. The independent translation-machine development studies
+the requirements of ordered construction, cyclic operation and production.
 
-**Branch:** `forced-alphabet`
-**Toolchain:** Lean 4.31.0 / Mathlib `v4.31.0`
-**Source status (November 26, 2026):** 353 named theorem declarations across
-24 theorem-bearing modules on `forced-alphabet` (321 earlier declarations plus
-32 in `TransformationLaws.lean`). The pre-extension project was built with
-Lean 4.31.0, and the new module compiled locally with six clean axiom audits;
-a fresh full build of the published commit remains a separate reproducibility check.
-The historical 293-theorem `main` snapshot is preserved in the claim-status index.
+The current alignment is with the corrected flagship interpretation, the
+**Ribosome V3 main paper and SI**, and the **APS Atlanta V16b talk**.
+The code is pinned to **Lean 4.31.0** and Mathlib `v4.31.0`.
 
-## Principal formal results
+## Current formal results
 
-| Domain | What is established |
+| Development | What the source establishes |
 |---|---|
-| Four-state nucleotide alphabet | For the declared four-base type, independently specified `R` and `S` profiles bijectively encode two Boolean coordinates; `M = R XOR S`. |
-| Forced involutions | All fixed-point-free involutions of the four-element alphabet are exactly the three named involutions; they form the Klein four-group together with the identity. |
-| Nucleotide torsor | The Klein action is free and transitive. |
-| Codon geometry | The 64 codons carry pairwise transverse profile partitions; the homogeneous/generic split is exactly 22/42. |
-| Directed recoding | At any origin, admissible editing gives `R' = R`, `M' = M XOR E`, `S' = S XOR E`; both `M` and `S` differences recover the edit mask. The origin-relative `M` law is `M' = M AND NOT E` at `G/U` (monotone descent), and `M' = M OR E` at `A/C` (monotone ascent). |
-| RNA/DNA correspondence | A specified `U ↔ T` transport preserves the modeled involutions. |
-| Genetic-code consequences | With the standard genetic code and charge conventions as explicit inputs, position-dependent `A → G` edits obey the formal charge-sign law. |
-| Fano obstruction | Directed editing generates only the eight coordinate subspaces of `F₂³`, not the full seven-point/seven-line Fano incidence geometry. |
-| Frame stabilizers | The formal matrix families have sizes `6 ⊆ 24 ⊆ 168`; the six edit-preserving transformations equal the selected-frame stabilizer fixing the `111` point. |
+| Canonical nucleotide geometry | Independent trait and relation tables on A, C, G and U; the Klein action; codon profiles; the 22/42 partition and the generic 7 × 6 correspondence. |
+| Physical editing and coding readout | A five-state physical alphabet keeps inosine distinct from guanosine. Physical A→I and C→U editing followed by the declared mRNA readout agrees with the existing canonical recoding map, for individual sites, masks and edit sequences. |
+| Physical/readout boundaries | Physical full-edit fixed points are I, G and U; their canonical readouts are G and U. The reference-contact trait and canonical readout trait behave differently at inosine. |
+| Coarse machine filters | Reachability, cyclic productivity, corrected productive-core results, search lower bounds and free reset-preserving relabeling. |
+| Returning slots | Under reachability, a productive reset-to-reset word exists exactly when returning slots include both required output classes. Labels on other slots do not affect this test. |
+| Ordered execution | An all-runs monitor enforces commitment before advance and rejects repeated commitment. Productive reset cycles balance extensions and movements. A strictly coupled, cyclically productive machine requires distinguishable states. |
+| Gated composition | The declared composition rule has distinct bracketings; the established defect is an uncoupled shift. |
+| Optional production budget | Exact rational rates and integer cost/depth in declared units: production demand plus a rate ceiling implies the architectural budget and its positive-growth cost ceiling. |
 
-The principal results are gathered in
-[`FDBLean/MainTheoremChain.lean`](FDBLean/MainTheoremChain.lean).
-The detailed epistemic inventory is
-[`docs/CLAIM_STATUS.md`](docs/CLAIM_STATUS.md).
+Ordered execution is a task requirement in its own right. Self-production adds
+one further requirement; it is not used as the definition of intelligent action.
 
-## Scope and assumptions
+## Scope and inputs
 
-These results **do not prove that chemistry uniquely had to produce the
-four canonical RNA bases**. The alphabet, its biochemical names, the
-independently specified profile tables and pairing operations are formalized
-inputs. The forced-alphabet result classifies the fixed-point-free involutions
-**conditional on that alphabet and those algebraic properties**.
+The canonical alphabet, chemical trait tables, selected editing channels and
+mRNA readout convention are explicit model inputs. The kernel checks their
+mathematical consequences. The physical alphabet is not given a four-element
+group action. The completed matching containing G↔U and A↔C is an algebraic
+operation; physical pairing depends on context.
 
-Likewise, the standard genetic code and amino-acid charge assignments are
-explicit empirical inputs, not consequences of the Klein group alone.
-FDBLean does not establish universal biological optimality, protein-folding
-predictions, or experimental therapeutic efficacy.
+`FDBRibosome` uses abstract states, observations and outputs. It imports only
+its own modules and does not import the genetic-code or KT developments.
+The task-order results are separate from rate realizations and measured
+kinetic errors. Failing the strict ordering screen alone does not certify
+exclusion at a finite error threshold.
 
-The Fano obstruction is a negative result: the modeled editing dynamics do
-**not** generate the entire Fano plane or its 168 symmetries. The more recent
-selected-frame theorem gives the precise finite-set stabilizer relationship.
+The production model requires a declared cost map and positive-denominator
+rational rates. Its inequality is a necessary aggregate bound. The
+closure-window conjecture and the predicted range of 1–100 admissible
+architecture classes remain computational research targets.
+
+The [paper/talk alignment map](docs/PAPER_TALK_ALIGNMENT.md) lists the exact
+new theorem names and the next unresolved implementation obligations.
 
 ## Reproduce the build
 
 ```bash
-# From the root of the FDBLean repository
 lake exe cache get
 lake build
-
-# Inspect the main theorem object
-lake env lean FDBLean/MainTheoremChain.lean
-
-# Inspect explicit axiom dependencies
-lake env lean FDBLean/AxiomAudit.lean
-
-# Inspect the six dedicated transformation-law audits
-lake env lean FDBLean/TransformationLaws.lean
+python3 scripts/check_trust_rules.py .
+python3 scripts/check_prohibition17.py .
+python3 scripts/check_import_firewalls.py .
+python3 scripts/proof_inventory.py
 ```
 
-The axiom audit prints the dependencies of selected public theorems, including
-all ten forced-alphabet theorems and the eighteen Fano/frame extensions. The
-new transformation-law module prints six additional headline audits. The
-standalone `AxiomAudit.lean` is not yet an exhaustive audit of all 353 declarations.
-Expected logical dependencies are at most `propext`, `Classical.choice`, and
-`Quot.sound`. Any `sorryAx`, `Lean.ofReduceBool`, or native compiler-trust
-axiom would require investigation. A successful build and a theorem's axiom
-provenance are distinct checks.
+The default build checks `FDBLean`, `KTBridge`, and `FDBRibosome`.
+The `FDBLean` and `FDBRibosome` aggregate imports include their axiom gates.
+The demonstration executable remains available through `lake build fdblean`;
+it is kept out of the default to avoid compiling native dependency objects
+when only proof checking is needed. The equivalent explicit library build is:
 
-## Directory guide
+```bash
+lake build FDBLean KTBridge FDBRibosome
+```
 
-- `FDBLean/Base.lean`, `Involutions.lean`, `KleinAction.lean`, `Profiles.lean`:
-  finite nucleotide geometry.
-- `FDBLean/ForcedAlphabet.lean`: exhaustive four-base involution
-  classification, a later extension to the foundation.
-- `FDBLean/Codon.lean`, `ThreeNet.lean`, `HomogeneousSplit.lean`:
-  codon profiles and the 22/42 decomposition.
-- `FDBLean/Recoding.lean`, `EditingTrichotomy.lean`, `OriginNarrowing.lean`:
-  directed recoding and the original A-anchored law.
-- `FDBLean/TransformationLaws.lean`: all-origin XOR laws, G/U meet and A/C join
-  polarity, two exact mask-recovery formulas, and terminal zero-M profile.
-- `FDBLean/StandardCode.lean`, `Charge.lean`, `PositionalChargeLaw.lean`:
-  genetic-code input and conditional charge consequences.
-- `FDBLean/FanoObstruction.lean`: coordinate-reachability obstruction
-  and selected-frame stabilizer chain.
-- `FDBLean/MainTheoremChain.lean`: capstone theorem assembly.
-- `FDBLean/AxiomAudit.lean`: independent named axiom inspections.
-- `docs/CLAIM_STATUS.md`: theorem index, input classifications,
-  limitations, and open questions.
+The source trust check rejects unfinished proofs, native evaluation in proofs
+and new axiom declarations. Build-time checks cover the numbered results and every new theorem: the
+Flagship checks a standard-axiom allowlist; FDBRibosome pins exact dependency
+lists with `#guard_msgs`. Expected dependencies are limited to Lean's standard
+logical axioms.
 
-## Research status
+## Proof inventory
 
-The formal development provides a finite deductive testbed for examining
-which biological relationships are forced by selected algebraic premises.
-Extensions to kinetic ribosomal decoding, context-dependent editing,
-sequence-level provenance, and protein function remain open research
-programs rather than proved consequences of the present model.
+| Scope | Named theorem declarations |
+|---|---:|
+| Flagship import closure | 305 |
+| Complete `FDBLean` target | 422 |
+| Independent `FDBRibosome` target | 82 |
+| `KTBridge` target | 19 |
+
+These are source declaration counts, not counts of independent scientific
+discoveries. Regenerate them with `scripts/proof_inventory.py`; the detailed
+snapshot is [PROOF_INVENTORY.json](docs/PROOF_INVENTORY.json).
+
+## Source guide
+
+- `FDBLean/Flagship.lean`: numbered paper results and physical/readout contract.
+- `FDBLean/PhysicalEditing.lean`: physical alphabet, editing/readout bridges,
+  reference-pair trait behavior and physical fixed points.
+- `FDBLean/MainTheoremChain.lean`: broader library capstone, including
+  conditional consequences using the standard genetic-code table.
+- `FDBRibosome/Machine.lean`, `InferenceBounds.lean`: abstract tables,
+  productive filters and inference bounds.
+- `FDBRibosome/ReturningSlots.lean`: the semantic argument underlying
+  counting output assignments on fixed destination graphs.
+- `FDBRibosome/Task.lean`: output contract, strict ordering, phase certificates
+  and the distinguishable-state necessity result.
+- `FDBRibosome/ProductionBudget.lean`: exact aggregate production inequalities.
+- `FDBRibosome/KineticBlock.lean`: the declared gated-composition model.
+- `docs/CLAIM_MAP.md`, `docs/CLAIM_STATUS.md`: dated historical audit records
+  with links to the current alignment map and inventory.

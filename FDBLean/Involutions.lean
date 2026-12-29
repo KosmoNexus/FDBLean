@@ -3,13 +3,15 @@ import FDBLean.Base
 /-!
 # FDBLean.Involutions
 
-The three biochemical relations on the RNA nucleotide alphabet:
+The three complete reciprocal swaps on the canonical RNA alphabet:
 
 * Watson–Crick complementation
 * transition substitution
-* wobble pairing
+* the completed wobble matching
 
 Each relation is represented as a total map on the four-base alphabet.
+The last map completes G↔U with A↔C algebraically. It does not assert
+that every edge is an interchangeable biochemical pairing in all contexts.
 -/
 
 namespace FDBLean
@@ -37,8 +39,8 @@ def tauT : Base → Base
   | U => C
 
 /--
-Wobble pairing:
-G ↔ U and A ↔ C.
+Completed wobble matching:
+G ↔ U and A ↔ C. The completion is an algebraic operation.
 -/
 def tauW : Base → Base
   | G => U

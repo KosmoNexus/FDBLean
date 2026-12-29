@@ -1,4 +1,21 @@
-# FDBLean Claim Status — forced-alphabet branch, 26 NOV 2026
+# FDBLean claim status: current index and historical record
+
+**Current status (28 December 2026):** the active theorem and premise map is
+[PAPER_TALK_ALIGNMENT.md](PAPER_TALK_ALIGNMENT.md). The generated inventory is
+[PROOF_INVENTORY.json](PROOF_INVENTORY.json), reproduced by
+`python3 scripts/proof_inventory.py`.
+
+Current named declarations: Flagship import closure **305**; full FDBLean
+**422**; FDBRibosome **82**; KTBridge **19**. The canonical readout alphabet
+and its physical editing extension are distinct. The new ordered-execution
+and optional production-budget results are described in the active map.
+
+## Historical record: forced-alphabet branch, 26 November 2026
+
+The inventory and status statements below describe that dated snapshot.
+They are retained for provenance, including its original theorem numbering.
+The earlier unqualified editing descriptions have been superseded by the
+explicit physical/readout interpretation in the current source.
 
 ## Purpose
 

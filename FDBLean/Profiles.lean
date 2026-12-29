@@ -10,7 +10,10 @@ base relations of `FDBLean.Involutions`.
 The trait tables and the relation tables are written in separate modules
 that do not import each other. This is the first module in which both are
 in scope, so every statement here that relates a trait to a relation
-compares two independently written tables.
+compares two independently written tables. All parity and injectivity
+claims in this module quantify over the four canonical bases. The
+physical inosine boundary is proved separately in `PhysicalEditing`.
+Here `tauW` means the completed algebraic matching defined in `Involutions`.
 -/
 
 namespace FDBLean

@@ -3,12 +3,13 @@ import FDBLean.Base
 /-!
 # FDBLean.Traits
 
-The three binary chemical traits of the four RNA bases, each given by its
-own lookup table.
+The three binary chemical traits of the four canonical RNA bases, each
+given by its own lookup table. These tables are restricted to `Base`;
+modified bases are represented separately in `PhysicalEditing`.
 
 * `R`, ring class: purine (`A`, `G`) is `0`, pyrimidine (`C`, `U`) is `1`.
-* `S`, Watson–Crick hydrogen-bond count: weak, two bonds (`A`, `U`) is `0`;
-  strong, three bonds (`G`, `C`) is `1`.
+* `S`, canonical Watson–Crick reference-pair contact class: weak, two
+  contacts (`A`, `U`) is `0`; strong, three (`G`, `C`) is `1`.
 * `M`, amino/keto class of the pairing face: amino (`A`, `C`) is `0`,
   keto (`G`, `U`) is `1`.
 
@@ -36,8 +37,8 @@ def rBit : Base → Bool
   | U => true
 
 /--
-Watson–Crick hydrogen-bond class. Weak bases `A`, `U` are `false`; strong
-bases `G`, `C` are `true`.
+Canonical Watson–Crick reference-pair class. Two-contact pairs involving
+`A`, `U` are `false`; three-contact pairs involving `G`, `C` are `true`.
 -/
 def sBit : Base → Bool
   | A => false

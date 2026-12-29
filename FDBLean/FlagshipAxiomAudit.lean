@@ -41,6 +41,24 @@ elab "#assert_standard_axioms " ids:ident+ : command => do
   FDBLean.Flagship.corollary_9
   FDBLean.Flagship.proposition_10
   FDBLean.Flagship.proposition_11
+  FDBLean.Flagship.editing_readout_bridge
+  FDBLean.PhysicalEditing.readout_embed
+  FDBLean.PhysicalEditing.readout_edit
+  FDBLean.PhysicalEditing.readout_not_injective
+  FDBLean.PhysicalEditing.physicalEdit_idempotent
+  FDBLean.PhysicalEditing.physical_fixed_iff
+  FDBLean.PhysicalEditing.readout_fixed_iff
+  FDBLean.PhysicalEditing.readout_trait_boundary
+  FDBLean.PhysicalEditing.physical_edit_traits
+  FDBLean.PhysicalEditing.physical_parity_iff_inosine
+  FDBLean.PhysicalEditing.physical_edit_parity
+  FDBLean.PhysicalEditing.readout_editCodon
+  FDBLean.PhysicalEditing.readout_editSeq
+  FDBLean.PhysicalEditing.physical_and_readout_editing
+  FDBLean.PhysicalEditing.physical_M_recovers_mask
+  FDBLean.PhysicalEditing.full_edit_fixed_iff
+  FDBLean.PhysicalEditing.full_edit_closure
+  FDBLean.PhysicalEditing.readout_complement_transport
   FDBLean.steric_gauge_summary
   FDBLean.theorem7_for_sequences
   FDBLean.nonempty_admissible_edit_cases

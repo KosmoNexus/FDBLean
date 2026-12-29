@@ -3,19 +3,23 @@ import FDBLean.HomogeneousSplit
 /-!
 # FDBLean.Recoding
 
-Directed RNA deamination recoding on the four-base alphabet.
+Canonical mRNA readout of directed RNA deamination on the four-base alphabet.
 
-At the sequence level, the two effective substitutions are:
+At the canonical coding level, the two effective substitutions are:
 
 * `A → G`, representing adenosine-to-inosine editing;
 * `C → U`, representing cytidine-to-uridine editing.
 
-The product bases `G` and `U` are fixed. Thus recoding is directional,
-idempotent, and has absorbing base set `{G,U}`.
+The readout bases `G` and `U` are fixed. Thus this effective map is
+idempotent and has absorbing readout set `{G,U}`. Physical editing makes
+inosine, not guanosine, from adenosine. `PhysicalEditing` defines that
+physical map and proves its factorization through the contextual mRNA
+readout. No rate law or universal pairing behavior is encoded here.
 
 A codon-level recoding operation is controlled by a three-bit site
-profile. Biological admissibility is recorded separately: every
-selected site must initially contain either `A` or `C`.
+profile. Channel admissibility is recorded separately: every selected
+site must initially contain either `A` or `C`. This condition specifies
+the two-channel model; cellular enzyme access is an additional input.
 -/
 
 namespace FDBLean
@@ -36,7 +40,7 @@ def EditingSource (b : Base) : Prop :=
 
 
 /--
-Directed RNA deamination at one nucleotide:
+Canonical readout of directed RNA deamination at one nucleotide:
 
 * `A → G`;
 * `C → U`;
@@ -160,7 +164,7 @@ theorem recodeCodon_at_unselected
   simp [recodeCodon, h]
 
 /--
-A site profile is biologically admissible for a codon when every
+A site profile is admissible for this two-channel model when every
 selected position initially contains either `A` or `C`.
 -/
 def AdmissibleEditing
@@ -172,7 +176,7 @@ def AdmissibleEditing
     EditingSource (c i)
 
 /--
-At every selected admissible position, recoding produces either `G`
+At every selected admissible position, the canonical readout is `G`
 or `U`.
 -/
 theorem admissible_recode_selected_eq_G_or_U
@@ -187,7 +191,7 @@ theorem admissible_recode_selected_eq_G_or_U
   exact recodeBase_eq_G_or_U (c i)
 
 /--
-An admissibly selected `A` position becomes `G`.
+An admissibly selected `A` position has canonical readout `G`.
 -/
 theorem admissible_recode_selected_A_eq_G
     (sites : CodonProfile)
